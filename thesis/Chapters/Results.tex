@@ -1,29 +1,29 @@
 \chapter{Results}\label{results}
 \section{Timing}
 % May want criterion timing info
-The timing tests have been split into three tests: one for the greedy solvers; one for the simulated annealing, adaptive annealing and late acceptance hill climbing; and one for the parallel tempering solver. The timing test for the greedy solvers can be seen in Figure~\ref{greedy_time}. This figure shows the amount of ICCs which have been calculated for constructive algorithms of various beam sizes against their runtime in seconds. There is a strong linear correlation between these two variables. A linear fit through these points gives a slope of \(1.84\cdot 10^{-3} \pm 5.17\cdot 10^{-6}\ s\ \text{ICC}^{-1}\), which is about 543 ICCs per second, and an intercept of \(5.17 \pm 0.032\ \text{ICCs}\). 
+The timing tests have been split into three tests: one for the greedy solvers; one for the simulated annealing, adaptive annealing and late acceptance hill climbing; and one for the parallel tempering solver. The timing test for the greedy solvers can be seen in Figure~\ref{greedyTime}. This figure shows the amount of ICCs which have been calculated for constructive algorithms of various beam sizes against their runtime in seconds. There is a strong linear correlation between these two variables. A linear fit through these points gives a slope of \(1.84\cdot 10^{-3} \pm 5.17\cdot 10^{-6}\ s\ \text{ICC}^{-1}\), which is about 543 ICCs per second, and an intercept of \(5.17 \pm 0.032\ \text{ICCs}\). 
 
-The timing test for the serial Metropolis solvers can be seen in Figure~\ref{annealing_time}. Here the correlation between runtime and ICCs calculated appears to contain more noise, but a clear linear relation can still be seen. A linear fit through these points gives a slope of \(3.09\cdot 10^{-3} \pm 5.9\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 323 ICCs per second, and an intercept of \(-2.6 \pm 1.24\ \text{ICCs}\). The Metropolis step based solvers appear to run slower per ICC calculated than the greedy solvers, possibly due to some inefficiency in computing resource usage. The cause of this slowdown or the source of the additional noise in the solver runtime has not been investigated in this thesis.
+The timing test for the serial Metropolis solvers can be seen in Figure~\ref{annealingTime}. Here the correlation between runtime and ICCs calculated appears to contain more noise, but a clear linear relation can still be seen. A linear fit through these points gives a slope of \(3.09\cdot 10^{-3} \pm 5.9\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 323 ICCs per second, and an intercept of \(-2.6 \pm 1.24\ \text{ICCs}\). The Metropolis step based solvers appear to run slower per ICC calculated than the greedy solvers, possibly due to some inefficiency in computing resource usage. The cause of this slowdown or the source of the additional noise in the solver runtime has not been investigated in this thesis.
 
-The timing test for the parallel tempering solvers can be seen in Figure~\ref{parallel_time}. Here the linear correlation may appear less clear, but a linear fit still reveals a linear relation between the runtime and ICCs calculates. The fit gives a slope of \(3.7\cdot 10^{-4} \pm 3.49\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 2703 ICCs per second, and an intercept of \(-53.4 \pm 17.9\ \text{ICCs}\). This solver has a higher throughput of ICCs per second than the other two solvers, but this number does not yet take into account that this solver runs on all of the threads of the computers CPU.\@ 
+The timing test for the parallel tempering solvers can be seen in Figure~\ref{parallelTime}. Here the linear correlation may appear less clear, but a linear fit still reveals a linear relation between the runtime and ICCs calculates. The fit gives a slope of \(3.7\cdot 10^{-4} \pm 3.49\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 2703 ICCs per second, and an intercept of \(-53.4 \pm 17.9\ \text{ICCs}\). This solver has a higher throughput of ICCs per second than the other two solvers, but this number does not yet take into account that this solver runs on all of the threads of the computers CPU.\@ 
 
-\begin{figure}
+\begin{figure}[!p]
   \centering
   \includegraphics[width=\textwidth]{./Figures/Greedy_time_dependence.pdf}
-  \caption{The amount of ICCs which have been calculated for constructive algorithms of various beam sizes against their runtime in seconds. There is a strong linear correlation between these two variables. A linear fit through these points gives a slope of \(1.84\cdot 10^{-3} \pm 5.17\cdot 10^{-6}\ s\ \text{ICC}^{-1}\), which is about 543 ICCs per second, and an intercept of \(5.17 \pm 0.032\ \text{ICCs}\). }\label{greedy_time}
+  \caption{The amount of ICCs which have been calculated for constructive algorithms of various beam sizes against their runtime in seconds. There is a strong linear correlation between the two variables. A linear fit through these points gives a slope of \(1.84\cdot 10^{-3} \pm 5.17\cdot 10^{-6}\ s\ \text{ICC}^{-1}\), which is about 543 ICCs per second, and an intercept of \(5.17 \pm 0.032\ \text{ICCs}\). }\label{greedyTime}
 \end{figure}
-\begin{figure}
+\begin{figure}[!p]
   \centering
   \includegraphics[width=\textwidth]{./Figures/Annealing_time_dependence.pdf}
-  \caption{The amount of ICCs which have been calculated by different runs of a simulated annealing algorithm against their runtime in seconds. Here the correlation between runtime and ICCs calculated appears to contain more noise, but a clear linear relation can still be seen. A linear fit through these points gives a slope of \(3.09\cdot 10^{-3} \pm 5.9\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 323 ICCs per second, and an intercept of \(-2.6 \pm 1.24\ \text{ICCs}\).}\label{annealing_time}
+  \caption{The amount of ICCs which have been calculated by different runs of a simulated annealing algorithm against their runtime in seconds. Here the correlation between runtime and ICCs calculated appears to contain more noise, but a clear linear relation can still be seen. A linear fit through these points gives a slope of \(3.09\cdot 10^{-3} \pm 5.9\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 323 ICCs per second, and an intercept of \(-2.6 \pm 1.24\ \text{ICCs}\).}\label{annealingTime}
 \end{figure}
-\begin{figure}
+\begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{./Figures/Parallel tempering_time_dependence.pdf}
-  \caption{The amount of ICCs which have been calculated by different runs of a parallel tempering algorithm against their runtime in seconds. Here the linear correlation may appear less clear, but a linear fit still reveals a linear relation between the runtime and ICCs calculates. The fit gives a slope of \(3.7\cdot 10^{-4} \pm 3.49\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 2703 ICCs per second, and an intercept of \(-53.4 \pm 17.9\ \text{ICCs}\).}\label{parallel_time}
+  \caption{The amount of ICCs which have been calculated by different runs of a parallel tempering algorithm against their runtime in seconds. Here the linear correlation may appear less clear, but a linear fit still reveals a linear relation between the runtime and ICCs calculates. The fit gives a slope of \(3.7\cdot 10^{-4} \pm 3.49\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 2703 ICCs per second, and an intercept of \(-53.4 \pm 17.9\ \text{ICCs}\).}\label{parallelTime}
 \end{figure}
 
-A summary of these results can be found in Table~\ref{timing_summary}. Of the three solvers measured here, the parallel tempering manages to process the most ICCs per second, as this algorithm processes 4.98 times more ICCs per second than the greedy algorithm and 8.37 times more than the annealing algorithm. This does not take into account that this algorithm is inherently multithreaded, however. This test was run on an AMD r5 7600, which has 6 cores and 12 threads. The parallel tempering algorithm therefore should have a six to twelve times higher throughput than an equivalent serial algorithm. When the throughput of this algorithm is compensated for the amount of cores, the algorithm performs between the greedy and annealing algorithms. 
+A summary of these results can be found in Table~\ref{timingSummary}. Of the three solvers measured here, the parallel tempering manages to process the most ICCs per second, as this algorithm processes 4.98 times more ICCs per second than the greedy algorithm and 8.37 times more than the annealing algorithm. This does not take into account that this algorithm is inherently multithreaded, however. This test was run on an AMD r5 7600, which has 6 cores and 12 threads. The parallel tempering algorithm therefore should have a six to twelve times higher throughput than an equivalent serial algorithm. When the throughput of this algorithm is compensated for the amount of cores, the algorithm performs between the greedy and annealing algorithms. 
 
 \begin{table}[b!]
     \centering
@@ -38,8 +38,24 @@ A summary of these results can be found in Table~\ref{timing_summary}. Of the th
         % I cheated on the error here.
         PT core compensated & \(2.22\cdot 10^{-3} \pm 2.09\cdot 10^{-4}\) & 450 & 0.83x\\
     \bottomrule
-    \end{tabular}\label{timing_summary}
+    \end{tabular}\label{timingSummary}
 \end{table}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{./Figures/Greedy_196_variables_time_dependence.pdf}
+  \caption{The amount of ICCs which have been calculated by different runs of a simulated annealing algorithm against their runtime in seconds for a system of 196 variables. A linear fit through these points gives a slope of \(1.92\cdot 10^{-3} \pm 3.4\cdot 10^{-6}\ s\ \text{ICC}^{-1}\), which is about 521 ICCs per second, and an intercept of \(-2.01 \pm 0.054\ \text{ICCs}\).}\label{greedy196}
+\end{figure}
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{./Figures/Greedy_484_variables_time_dependence.pdf}
+  \caption{The amount of ICCs which have been calculated by different runs of a parallel tempering algorithm against their runtime in seconds for a system of 484 variables. The fit gives a slope of \(2.39\cdot 10^{-4} \pm 1.7\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 418 ICCs per second, and an intercept of \(-5.9 \pm 0.41\ \text{ICCs}\).}\label{greedy484}
+\end{figure}
+
+\section{Larger Systems}
+Figure~\ref{greedy196} shows the timing results from the fourteen by fourteen size MNIST dataset, with a total size of 196 variables, and Figure~\ref{greedy484} shows the results from the 22 by 22 size MNIST dataset, which has a total of 484 variables. It can be seen that the linear relation between the total runtime of the algorithm and the amount of ICCs calculated in the process still holds. A linear fit through the points of the 196 variable dataset gives a slope of \(1.92\cdot 10^{-3} \pm 3.4\cdot 10^{-6}\ s\ \text{ICC}^{-1}\), which is about 521 ICCs per second, and an intercept of \(-2.01 \pm 0.054\ \text{ICCs}\). For the 484 variable dataset, the fit gives a slope of \(2.39\cdot 10^{-4} \pm 1.7\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 418 ICCs per second, and an intercept of \(-5.9 \pm 0.41\ \text{ICCs}\).
+
+\section{Greedy Algorithms}
 
 \begin{figure}
   \centering
@@ -47,7 +63,12 @@ A summary of these results can be found in Table~\ref{timing_summary}. Of the th
   \caption{A selection of configuration combinations for the greedy algorithms. Here the color of each point indicates which initial solver was used, and the shape indicates which refinement was used after the initial solve. The merge, constructive and local algorithms have also been tested with beam sized of 2, 5, 20 and 100 and the tabu searches with list sizes of 10, 25, 50 and 100, though these are not distinguished in the figure.}\label{greedyComp}
 \end{figure}
 
-\section{Greedy Algorithms}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{./Figures/Tabu_around_optimal.pdf}
+  \caption{A plot of runs based on the best result found in Figure~\ref{greedyComp}. That result was found by a constructive algorithm with a beam size of 20, followed by a tabu search with a list size of 50. For this plot, the tabu list size has been varied from 40 to 59. A larger list size does not guarantee a better result.}\label{tabuRange}
+\end{figure}
+
 Because there are many options in configuring the various greedy algorithms, a selection of combinations is shown in Figure~\ref{greedyComp}. Here the color of each point indicates which initial solver was used, and the shape indicates which refinement was used after the initial solve. The merge, constructive and local algorithms have also been tested with beam sized of 2, 5, 20 and 100 and the tabu searches with list sizes of 10, 25, 50 and 100, though these are not distinguished in the figure. The figure shows a few groups of points: a big cluster of points in the top left; a downwards tail on the left side; and a tail towards the top right.
 
 The tail on the bottom left mainly contains the constructive algorithms. These show that the constructive algorithm on its own tends to find results of worse quality, but does complete very quickly: the beamless algorithm has found an MCM with a \loge{} of -2661647 by searching only 733 ICCs. The algorithm is also seen to do better with a higher beam size, at the cost calculating more ICCs: the algorithm with a beam size of 100 has found an MCM with a \loge{} of -2469680 by searching through 9060 ICCs. 
@@ -58,21 +79,11 @@ Figure~\ref{greedyComp} also shows that running an algorithm for longer and lett
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{./Figures/Tabu_around_optimal.pdf}
-  \caption{A plot of runs based on the best result found in Figure~\ref{greedyComp}. That result was found by a constructive algorithm with a beam size of 20, followed by a tabu search with a list size of 50. For this plot, the tabu list size has been varied from 40 to 59. A larger list size does not guarantee a better result.}\label{tabuRange}
-\end{figure}
-
-Increasing the tabu list size is also not a guarantee of finding a better result with the tabu search algorithm. This can be seen in the blue None+Tabu points in Figure~\ref{greedyComp}. The 10, 25 and 100 list size runs found the exact same MCM with a \loge{} of -2424538, but the 50 list size run ended on a slightly worse configuration with a \loge{} of -2424514. Figure~\ref{tabuRange} shows this effect even better. This plot shows runs based on the best result found in Figure~\ref{greedyComp}. That result was found by a constructive algorithm with a beam size of 20, followed by a tabu search with a list size of 50. For this plot, the tabu list size has been varied from 40 to 59. The best result of tabu list size 50 can be seen in the top right and has a \loge{} of -2384347. This result has been matched by list of size 51, 44 and 59, while the rest performed worse. In fact, list size 48 and 49 performed among the worst in the test, despite the list size being close to 50. This shows that an element of chance is involved in obtaining a good result from a tabu search, even though the algorithm itself is fully deterministic.  
-
-\begin{figure}[t]
-  \centering
   \includegraphics[width=\textwidth]{./Figures/Tabu_around_optimal_trajectories.pdf}
   \caption{The evolution of the \loge{} of the runs from Figure~\ref{tabuRange}. Candidate solutions tend to move around in a local maximum, until their tabu list happens to force them in a state which neighbors a state which improves the solution drastically.}\label{tabuRangeTraj}
 \end{figure}
 
-Figure~\ref{tabuRangeTraj} shows the evolution of the \loge{} of the runs from Figure~\ref{tabuRange}. It can be seen that the candidate solutions tend to move around in a local maximum, until their tabu list happens to force them in a state which neighbors a state which improves the solution drastically. States which allow for these improvements appear to be rare this high up in the solution space however, as eleven out of the twenty recorded runs here do not find any such state. It could also be possible that they do enter these states, but are prevented from entering them by the tabu list. Either way, some luck is involved in the algorithm finding a good solution.
-
-The tabu search algorithms are the longest running algorithms in Figure~\ref{greedyComp}. This long runtime is not caused by the amount of steps that the algorithms perform, as this is the same for all tabu search algorithms at 10.000. Instead, the tabu list forces the algorithm to explore more unique states per run, meaning that the ICC cache will not help as much. The amount of steps taken by the algorithm will raise the chance of finding a lucky state which gives an improved result, so a balance between steps taken and tabu list length needs to be found. 
+Increasing the tabu list size is also not a guarantee of finding a better result with the tabu search algorithm. This can be seen in the blue None+Tabu points in Figure~\ref{greedyComp}. The 10, 25 and 100 list size runs found the exact same MCM with a \loge{} of -2424538, but the 50 list size run ended on a slightly worse configuration with a \loge{} of -2424514. Figure~\ref{tabuRange} shows this effect even better. This plot shows runs based on the best result found in Figure~\ref{greedyComp}. That result was found by a constructive algorithm with a beam size of 20, followed by a tabu search with a list size of 50. For this plot, the tabu list size has been varied from 40 to 59. The best result of tabu list size 50 can be seen in the top right and has a \loge{} of -2384347. This result has been matched by list of size 51, 44 and 59, while the rest performed worse. In fact, list size 48 and 49 performed among the worst in the test, despite the list size being close to 50. This shows that an element of chance is involved in obtaining a good result from a tabu search, even though the algorithm itself is fully deterministic.  
 
 \begin{figure}[t]
   \centering
@@ -80,61 +91,64 @@ The tabu search algorithms are the longest running algorithms in Figure~\ref{gre
   \caption{The results of constructive algorithm runs with a beam sizes from one to 100. The beam size has been indicated with the color of each point. The runs with a higher beam size generally achieve a better result, though this plot also shows chaotic behavior, where a run may find a worse result with a larger beam size. }\label{constBeam}
 \end{figure}
 
-Finally, we will cover how the performance and runtime of each algorithm changes when their beam or tabu list size is increased. Figure~\ref{constBeam} shows the results of constructive algorithm runs with a beam size from one to 100. The beam size has been indicated with the color of each point. The runs with a higher beam size generally achieve a better result, though this plot also shows the chaotic behavior discussed earlier, where a run may find a worse result with a larger beam size. The algorithm also appears to plateau at some point, never finding solutions better than a \loge{} of -2515926. 
+Figure~\ref{tabuRangeTraj} shows the evolution of the \loge{} of the runs from Figure~\ref{tabuRange}. It can be seen that the candidate solutions tend to move around in a local maximum, until their tabu list happens to force them in a state which neighbors a state which improves the solution drastically. States which allow for these improvements appear to be rare this high up in the solution space however, as eleven out of the twenty recorded runs here do not find any such state. It could also be possible that they do enter these states, but are prevented from entering them by the tabu list. Either way, some luck is involved in the algorithm finding a good solution.
 
-\begin{figure}[p]
+\begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{./Figures/Merge_beam.pdf}
   \caption{The results of merge algorithm runs with a beam sizes from one to 100. The beam size has been indicated with the color of each point. This algorithm plateaus very quickly, though it does show some chaotic behavior. }\label{mergeBeam}
 \end{figure}
+
+The tabu search algorithms are the longest running algorithms in Figure~\ref{greedyComp}. This long runtime is not caused by the amount of steps that the algorithms perform, as this is the same for all tabu search algorithms at 10.000. Instead, the tabu list forces the algorithm to explore more unique states per run, meaning that the ICC cache will not help as much. The amount of steps taken by the algorithm will raise the chance of finding a lucky state which gives an improved result, so a balance between steps taken and tabu list length needs to be found. 
+
+Finally, we will cover how the performance and runtime of each algorithm changes when their beam or tabu list size is increased. Figure~\ref{constBeam} shows the results of constructive algorithm runs with a beam size from one to 100. The beam size has been indicated with the color of each point. The runs with a higher beam size generally achieve a better result, though this plot also shows the chaotic behavior discussed earlier, where a run may find a worse result with a larger beam size. The algorithm also appears to plateau at some point, never finding solutions better than a \loge{} of -2515926. 
 \begin{figure}[p]
   \centering
   \includegraphics[width=\textwidth]{./Figures/Local_beam.pdf}
-  \caption{The results of local search algorithm runs with a beam sizes from one to 100. The beam size has been indicated with the color of each point. This algorithm shows very chaotic behavior.}\label{localBeam}
+  \caption{The results of local search algorithm runs with a beam sizes from one to 100. The beam size has been indicated with the color of each point. This algorithm shows highly chaotic behavior.}\label{localBeam}
+\end{figure}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{./Figures/Tabu_only.pdf}
+  \caption{The results of tabu search algorithms with tabu list sizes from one to 100. The beam size has been indicated with the color of each point. The algorithm is able to break through the visible plateau in some cases.}\label{tabuOnly}
 \end{figure}
 
 Figure~\ref{mergeBeam} shows the results of merge algorithm runs with a beam size from one to 100. This algorithm plateaus early on, finding its best \loge{} of -2415728 already at a beam size of seven, and staying there for most other runs, apart from the few dips in the higher beam size range. The local search in Figure~\ref{localBeam} on the other hand shows the most chaotic behavior out of all of the greedy algorithms. This algorithm reaches its best result of -2403392 and then becomes a perfect example of a bigger beam giving an unpredictable or worse result. Interestingly, this is the only algorithm in this series which does not show one big plateau in its result, though some smaller plateau-like configurations do occur. The tabu searches in Figure~\ref{tabuOnly} do show a plateau, but this algorithm is sometimes able to break through its barrier and land on a better result, though this is a somewhat rare occurrence. The best result found here has a \loge{} of -2397286. 
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{./Figures/Tabu_only.pdf}
-  \caption{The results of tabu search algorithms with tabu list sizes from one to 100. The beam size has been indicated with the color of each point. The algorithm is able to break through the visible plateau in some cases.}\label{tabuOnly}
+  \includegraphics[width=\textwidth]{./Figures/Annealing_shapes.pdf}
+  \caption{A compilation of all of the simulated annealing temperature shapes available in the library. The temperature curve used is shown by the shape of the points. The linear temperature significantly underperforms compared to the other curves. }\label{annShapes}
 \end{figure}
 
-\section{Simulated Annealing}
+\section{Metropolis Algorithms}
 Figure~\ref{annShapes} shows a compilation of all of the simulated annealing temperature shapes available in the library. The temperature curve used has been indicated with the shape of the points. The colors numbers in the legend show the important parameter(s) for each curve. For the exponential curves, the number indicates the decay constant. For the linear curves, the number is the slope of the line. For the geometric curves, the first number is the starting temperature and the second the end temperature. Finally, for the sigmoid curves, the number indicates the total amount off points \(n_\text{tot}\).
 
 Two groups of points are visible in this figure: an arc which contains most temperature curves, and an arc below that which contains runs using the linear temperature curve. It is immediately clear that the linear curve runs severely underperform compared to the others, as this temperature curve consistently achieves lower \loge{} solutions compared to the others. From this it can be concluded that rapidly cooling temperature curves, such as the exponential curve, are needed to gain optimal results from this algorithm. 
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{./Figures/Annealing_shapes.pdf}
-  \caption{A compilation of all of the simulated annealing temperature shapes available in the library. The temperature curve used is shown by the shape of the points. }\label{annShapes}
-\end{figure}
 
 Figure~\ref{annBest} focusses on the best temperature curves from Figure~\ref{annShapes}. The plot here can be divided into two parts: the left half, which contains a curve upwards, and the right part, where the groups of points plateaus out. In the left part, the three temperature curves perform similarly, but it appears that the exponential temperature curve is slightly outperformed by the logarithmic and sigmoid curves. When the medians of the points approaches the \loge{} -2410000 line, the results of the algorithms start to flatten off. A dashed line added at -2400000 reveals that the median of the light blue exponential cluster with a decay of 0.0001 is slightly higher than the other algorithm results, but the returns are small for the amount of compute invested. There also appears to be an effect where, as the results of an algorithm become better, the spread of results from that algorithm narrows, while the spread of the ICCs calculated per run broadens.  
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{./Figures/Annealing_shapes_best.pdf}
-  \caption{ The best temperature curves from Figure~\ref{annShapes}. The temperature curve used is shown by the shape of the points.}\label{annBest}
+  \caption{ The best temperature curves from Figure~\ref{annShapes}. The temperature curve used is shown by the shape of the points. In the left part, the three temperature curves perform similarly, but it appears that the exponential temperature curve is slightly outperformed by the logarithmic and sigmoid curves. In the right part, the temperature curves plateau, though slight progress can still be seen. }\label{annBest}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.95\textwidth]{./Figures/Adaptive.pdf}
+  \caption{Results from the adaptive annealing algorithm. The decay rate is indicated by the color, and the reset fraction by the shape. The medians of all of the combinations between decay rates and reset fractions appear to follow the same curve. This plot has some features in common with the simulated annealing plot in Figure~\ref{annShapes}, such as the narrowing of the distribution of found results and the broadening of amount of ICCs calculated. This algorithm does not appear to plateau as fast as the standard simulated annealing, however. }\label{adapt}
+\end{figure}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.95\textwidth]{./Figures/Lahc.pdf}
+  \caption{Results from the late acceptance hill climbing algorithm. The history list size is indicated by the color. The runs with a larger history size tend to run for longer, and also tend to find better solutions on average. It also appears that, apart from the first one, there is a linear relation between the size of the history and the amount of ICCs calculated.}\label{lahc}
 \end{figure}
 
 % \section{Adaptive Annealing}
 Figure~\ref{adapt} shows the results from the adaptive annealing algorithm. This algorithm has been run with decay rates ranging from 0.004 down to 0.0005, which is shown by the colors, and with a reset fraction ranging from 0.75 up to 0.95, indicated by the shape of the points. The medians of all of the combinations between decay rates and reset fractions appear to follow the same curve. This plot has some features in common with the simulated annealing plot in Figure~\ref{annShapes}, such as the narrowing of the distribution of found results and the broadening of amount of ICCs calculated. This algorithm does not appear to plateau as fast as the standard simulated annealing, however. 
 
-Figure~\ref{lahc} shows the results from the late acceptance hill climbing algorithm. This algorithm was run with history sizes ranging from one, which corresponds to normal hill climbing, up to 100. The runs with a larger history size tend to run for longer, and also tend to find better solutions on average. Additionally, the point clouds exhibit the same phenomena of longer runs having a smaller spread in the \loge{} axis but a larger spread in the runtime. It also appears that, apart from the first one, there is a linear relation between the size of the history and the amount of ICCs calculated. Figure~\ref{lahcLinFit} shows the relation between the history size and the amount if ICCs calculated in a run. The dashed black line is the best fit through the medians of the ICCs calculated of each history size. The line has a slope of \(2805 \pm 45\) and an intercept of \(51200 \pm 2100\). 
-
-\begin{figure}[p]
-  \centering
-  \includegraphics[width=\textwidth]{./Figures/Adaptive.pdf}
-  \caption{Results from the adaptive annealing algorithm. The decay rate is indicated by the color, and the reset fraction by the shape.}\label{adapt}
-\end{figure}
-\begin{figure}[p]
-  \centering
-  \includegraphics[width=\textwidth]{./Figures/Lahc.pdf}
-  \caption{Results from the late acceptance hill climbing algorithm. The history list size is indicated by the color.}\label{lahc}
-\end{figure}
+Figure~\ref{lahc} shows the results from the late acceptance hill climbing algorithm. This algorithm was run with history sizes ranging from one, which corresponds to normal hill climbing, up to 100. The runs with a larger history size tend to run for longer, and also tend to find better solutions on average. Additionally, the point clouds exhibit the same phenomena of longer runs having a smaller spread in the \loge{} axis but a larger spread in the runtime. It also appears that, apart from the first one, there is a linear relation between the size of the history and the amount of ICCs calculated. Figure~\ref{lahcLinFit} shows the relation between the history size and the amount if ICCs calculated in a run. The dashed black line is the best fit through the medians of the ICCs calculated of each history size. The line has a slope of \(2805 \pm 45\) and an intercept of \(51200 \pm 2100\). This would mean that increasing the history size list by one would cause an approximate 2805 additional ICCs to be calculated, which would increase the total runtime by about 8.7 seconds.
 
 \begin{figure}[t]
   \centering
@@ -157,28 +171,39 @@ Figure~\ref{parTempTrace} shows in which temperature pool each of the twelve pot
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{./Figures/Parallel_stagnation.pdf}
-  \caption{}\label{parStag}
-\end{figure}
-
-\begin{figure}[p]
-  \centering
   \makebox[\textwidth][c]{\includegraphics[width=1.3\textwidth]{./Figures/Parallel_tempering_best_pools.pdf}}
-  \caption{The pool history of each potential solution in the best found result for parallel tempering. This run had 65,536 steps, with 128 steps between swap attempts.}\label{parTempTrace}
+  \caption{The pool history of each potential solution in the best found result for parallel tempering. This run had 65,536 steps, with 128 steps between swap attempts. The eventual best solution stayed in the lowest temperature pool for nearly the entire run.}\label{parTempTrace}
 \end{figure}
 
 This figure shows that the stagnation fraction is somewhat dependent on the total length of the run, as the curves for the longer runs tend to be higher than those corresponding to the shorter curves. Overall, almost twenty percent of all runs have a stagnation fraction of a half or higher. It is unknown to us if this is a reasonable amount of runs to exhibit this behavior, but it would seem that this is undesirable, as the parallel tempering algorithm is supposed to rely on the pool swapping behavior to generate solutions faster. If the swaps are irrelevant to the quality of the solutions found, this would obviate the entire swapping mechanism, and it may be better to run multiple of the other discussed algorithms in parallel, rather than one parallel tempering algorithm.
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{./Figures/Parallel_stagnation.pdf}
+  \caption{The stagnation fraction of each run, which is the fraction of the total run that the potential solution which ended the run in the lowest temperature pool stayed in that pool consecutively, grouped and plotted in ascending order.}\label{parStag}
+\end{figure}
+
 \section{Overview}
-At this point, it may be best to combine all the algorithms so far into a single plot, such as in Figure~\ref{combo}. 
+At this point, it may be best to combine all the algorithms so far into a single plot, such as in Figure~\ref{combo}. This plot shows the medians and 25th/75th percentiles of all of the results discussed in this paper. It has two problems however: it contains runs which are obviously bad, such as the linear simulated annealing runs, and it uses the raw ICCs calculated on the horizontal axis, which gives a significant unfair disadvantage to the parallel tempering algorithm. It may therefore be better to compare these points on their extrapolated runtime instead and to limit the results shown to those with a higher \loge{} than -2440000, as is done in Figure~\ref{comboZoomed}
+
+There are a few things which become clear with this figure. First, the greedy algorithms can be good for obtaining an answer quickly, but there is some luck involved if a result is needed which performs similarly to those generated by metaheuristics with a longer runtime. It can also be seen that the adaptive annealing algorithm outperforms the normal simulated annealing in longer runs. It would seem that there is some mechanism which limits the effectiveness of standard simulated annealing in this problem. % should i guess here?
 
 \begin{figure}[p]
   \centering
-  \includegraphics[width=\textwidth]{./Figures/Percentiles_all.pdf}
-  \caption{A combination plot of all the results of the algorithms discussed in this paper, with the obtained \loge{} plotted against the amount of ICCs calculated. Only the the medians and 25/75th percentiles are shown.}\label{combo}
+  \includegraphics[width=0.9\textwidth]{./Figures/Percentiles_all.pdf}
+  \caption{A combination plot of all the results of the algorithms discussed in this paper, with the obtained \loge{} plotted against the amount of ICCs calculated. Only the the medians and 25th/75th percentiles are shown. Not much is visible here because it contains badly performing algorithms and gives an unfair disadvantage to the parallel tempering algorithm because it compares over }\label{combo}
 \end{figure}
 \begin{figure}[p]
   \centering
   \includegraphics[width=\textwidth]{./Figures/Percentiles_runtime.pdf}
-  \caption{A combination plot of all the results of the algorithms discussed in this paper, with the obtained \loge{} plotted against the extrapolated runtime. Only the the medians and 25/75th percentiles are shown.}\label{combo}
+  \caption{A combination plot of all the results of the algorithms discussed in this paper, with the obtained \loge{} plotted against the extrapolated runtime. Only the the medians and 25th/75th percentiles are shown.}\label{comboZoomed}
 \end{figure}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{./Figures/Percentiles_runtime_resampled.pdf}
+  \caption{The original version of the parallel tempering algorithm compared to the other stochastic algorithm resampled with a sample size of six. With this compensation, the advantage of the parallel tempering algorithm performs more inline with the other stochastic algorithms. The resampling of the points also appears to narrow the spread of the result distributions.  }\label{comboResamp}
+\end{figure}
+
+It can also be seen that the late acceptance hill climbing algorithm works comparably to the adaptive annealing algorithm, although the adaptive annealing my be somewhat better. Interestingly, the late acceptance hill climbing appears to have a smaller spread in its runtime than the adaptive annealing. The parallel tempering algorithm is mixed in this plot, as it underperforms compared to the other algorithms on shorter run lengths, while it outperforms the others at longer lengths. Still, the question remains whether this algorithm outperforms the others because of its workings, or simply because it is able to check more potential solutions in parallel. 
+
+While this has not been measured directly, it can be simulated by resampling the existing datapoints. This resampling can be done as follows: select a number of datapoints from the original distribution at random. From these, take the highest \loge{} and the largest amount of ICCs calculated and add those to the resampled distribution. This simulates running multiple runs on different CPU cores, waiting for the longest one to finish and taking the best result, with the assumption that these runs do not help or hinder each other. Figure~\ref{comboResamp} the original version of the parallel tempering algorithm compared to the other stochastic algorithm resampled with a sample size of six, a number chosen because this appears to be a fair comparison with the per-core ICC calculating speed of the parallel tempering algorithm, see Table~\ref{timingSummary}. With this compensation, the advantage of the parallel tempering algorithm performs more inline with the other stochastic algorithms. The resampling of the points also appears to narrow the spread of the result distributions. 
