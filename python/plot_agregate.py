@@ -11,9 +11,10 @@ from time import asctime
 import json
 import os
 import re
+import random as rd
 from scipy.stats import linregress  # type: ignore
 from itertools import cycle, chain
-from lmfit import models # type: ignore
+from lmfit import models  # type: ignore
 
 # https://lmfit.github.io/lmfit-py/model.html?highlight=result#lmfit.model.ModelResult
 # https://lmfit.github.io/lmfit-py/model.html?highlight=result#lmfit.model.Model
@@ -509,10 +510,17 @@ def lahc_hist_size(save: bool = False) -> None:
     if save:
         plt.savefig(f"./results/plots/lahc_hist_best_log_e_{asctime()}.{EXPORT_FORMAT}")
     plt.show()
-    
+
     for (name, points), color in zip(sorted_data, colors):
         iccs = np.array(points["iccs"])
-        plt.plot([int(name) for _ in iccs], iccs, "o", label=str(name), color=color, alpha=0.75)
+        plt.plot(
+            [int(name) for _ in iccs],
+            iccs,
+            "o",
+            label=str(name),
+            color=color,
+            alpha=0.75,
+        )
 
         # log_e_percentiles = np.percentile(log_e, PERCENTILE_SETTINGS)
         iccs_percentiles = np.percentile(iccs, PERCENTILE_SETTINGS)
@@ -1105,17 +1113,29 @@ def adaptive(save: bool = False) -> None:
         )
     plt.show()
 
+
 def fit_inverse_linear(medians, median_iccs):
-    inv_model = models.Model(lambda x, a, c: a / (x ** 1) + c)
+    inv_model = models.Model(lambda x, a, c: a / (x**1) + c)
     icc_array = np.array(median_iccs)
-    fit_result = inv_model.fit(medians, x=icc_array, a=-1e10, c=-2400000, )
+    fit_result = inv_model.fit(
+        medians,
+        x=icc_array,
+        a=-1e10,
+        c=-2400000,
+    )
     icc_array.sort()
     space = np.linspace(icc_array.min(), icc_array.max(), 1000)
     plt.plot(space, fit_result.eval(x=space), "k--")
     print(fit_result.fit_report())
 
     invlin_model = models.Model(lambda x, a, b, c: a / (x + b) + c)
-    fit_result_lin = invlin_model.fit(medians, x=icc_array, a=-1e10, b=0, c=-2400000, )
+    fit_result_lin = invlin_model.fit(
+        medians,
+        x=icc_array,
+        a=-1e10,
+        b=0,
+        c=-2400000,
+    )
     icc_array.sort()
     space = np.linspace(icc_array.min(), icc_array.max(), 1000)
     plt.plot(space, fit_result.eval(x=space), "r--")
@@ -1208,7 +1228,9 @@ def parallel_tempering(save: bool = False) -> None:
                 if not mcm_data.pop()[-1] == pool:
                     break
                 counter += 1
-            data.setdefault(name, {}).setdefault("pool_stagnation", []).append(counter / total)
+            data.setdefault(name, {}).setdefault("pool_stagnation", []).append(
+                counter / total
+            )
 
             for s in ["32_", "64_", "128_", "256_", "512_", "1024_"]:
                 name = name.replace(s, "xxx_")
@@ -1333,7 +1355,9 @@ def parallel_tempering(save: bool = False) -> None:
     plt.title("Parallel tempering swap amount with swap counts merged")
     add_runtime_axis("parallel_tempering_timing")
     if save:
-        plt.savefig(f"./results/plots/parallel_tempering_merged_swaps_{asctime()}.{EXPORT_FORMAT}")
+        plt.savefig(
+            f"./results/plots/parallel_tempering_merged_swaps_{asctime()}.{EXPORT_FORMAT}"
+        )
     plt.show()
 
     par_temp_pools(
@@ -1390,7 +1414,9 @@ def parallel_stagnation(save: bool = False) -> None:
                 if not mcm_data.pop()[-1] == pool:
                     break
                 counter += 1
-            data.setdefault(name, {}).setdefault("pool_stagnation", []).append(counter / total)
+            data.setdefault(name, {}).setdefault("pool_stagnation", []).append(
+                counter / total
+            )
 
             for s in ["32_", "64_", "128_", "256_", "512_", "1024_"]:
                 name = name.replace(s, "xxx_")
@@ -1398,7 +1424,9 @@ def parallel_stagnation(save: bool = False) -> None:
             data.setdefault(name, {}).setdefault("iccs", []).append(
                 int(content["iccs_checked"])
             )
-            data.setdefault(name, {}).setdefault("pool_stagnation", []).append(counter / total)
+            data.setdefault(name, {}).setdefault("pool_stagnation", []).append(
+                counter / total
+            )
 
     sorted_data = [x for x in data.items()]
     sorted_data = sorted(sorted_data, key=lambda x: x[0])
@@ -1422,8 +1450,8 @@ def parallel_stagnation(save: bool = False) -> None:
         median = np.percentile(stagnations, 50)
         print(f"{name} = {median}")
         total += len(stagnations)
-        above_half += sum([1 for x in stagnations if x>0.5])
-        
+        above_half += sum([1 for x in stagnations if x > 0.5])
+
         tag = shuffle_tag(name)
 
         for le, ic, stag in zip(log_e, iccs, stagnations):
@@ -1438,7 +1466,9 @@ def parallel_stagnation(save: bool = False) -> None:
     fig.colorbar(mpl.colorizer.ColorizingArtist(colorizer), ax=plt.gca(), label="stagnation fraction")  # type: ignore
     add_runtime_axis("parallel_tempering_timing")
     if save:
-        plt.savefig(f"./results/plots/parallel_stagnation_plot_{asctime()}.{EXPORT_FORMAT}")
+        plt.savefig(
+            f"./results/plots/parallel_stagnation_plot_{asctime()}.{EXPORT_FORMAT}"
+        )
     plt.show()
 
     colors = MapToColor(
@@ -1454,14 +1484,21 @@ def parallel_stagnation(save: bool = False) -> None:
             continue
         stagnations = np.array(points["pool_stagnation"])
         stagnations.sort()
-        plt.plot(np.linspace(0, 1, len(stagnations)), stagnations, shapes(name)+"-", color=colors(name))
+        plt.plot(
+            np.linspace(0, 1, len(stagnations)),
+            stagnations,
+            shapes(name) + "-",
+            color=colors(name),
+        )
     shapes.plot_legend()
     colors.plot_legend()
     plt.legend()
     plt.ylabel("stagnation fraction")
     plt.title("Stagnation fractions in order")
     if save:
-        plt.savefig(f"./results/plots/parallel_stagnation_lines_{asctime()}.{EXPORT_FORMAT}")
+        plt.savefig(
+            f"./results/plots/parallel_stagnation_lines_{asctime()}.{EXPORT_FORMAT}"
+        )
     plt.show()
 
     for name, points in sorted_data:
@@ -1469,7 +1506,7 @@ def parallel_stagnation(save: bool = False) -> None:
             continue
         stagnations = np.array(points["pool_stagnation"])
         log_e = np.array(points["log_e"])
-        
+
         plt.plot(log_e, stagnations, shapes(name), color=colors(name))
     shapes.plot_legend()
     colors.plot_legend()
@@ -1478,29 +1515,31 @@ def parallel_stagnation(save: bool = False) -> None:
     plt.ylabel("stagnation fraction")
     plt.title("Stagnation fraction compared to log(E)")
     if save:
-        plt.savefig(f"./results/plots/parallel_stagnation_log_e_{asctime()}.{EXPORT_FORMAT}")
+        plt.savefig(
+            f"./results/plots/parallel_stagnation_log_e_{asctime()}.{EXPORT_FORMAT}"
+        )
     plt.show()
+
 
 def strip_swaps(f: str):
     f = f[7:-14]
     for s in ["32_", "64_", "128_", "256_", "512_", "1024_"]:
         f = f.replace(s, "xxx_")
     return f
+
+
 # dataset folder -> (filename-to-group-name function, folder used for the runtime fit)
 PERCENTILE_DATASETS: dict[str, tuple[Any, str]] = {
     "greedy": (lambda f: f[15:-5], "construct_beam"),
+    "adaptive_annealing": (lambda f: f[7:-14], "simulated_annealing"),
+    "parallel_tempering": (strip_swaps, "parallel_tempering_timing"),
     "simulated_annealing_shapes": (lambda f: f[7:-14], "simulated_annealing"),
-    # "simulated_annealing_longer": (
-    #     lambda f: str(find_floats(f)[1]),
-    #     "simulated_annealing",
-    # ),
     "lahc_hist_size": (
         lambda f: str(int(find_floats(f)[1])) + ("_a" if "_a_" in f else ""),
         "simulated_annealing",
     ),
-    "adaptive_annealing": (lambda f: f[7:-14], "simulated_annealing"),
-    "parallel_tempering": (strip_swaps, "parallel_tempering_timing"),
 }
+
 
 def load_time_fit(folder: str):
     """Same linear fit (time_seconds vs ICCs) as prove_time_dependence."""
@@ -1541,7 +1580,9 @@ def add_runtime_axis(time_folder: str) -> None:
 
 
 def collect_percentile_points(
-    folder: str, namer
+    folder: str,
+    namer,
+    resample,
 ) -> list[tuple[str, np.ndarray, np.ndarray]]:
     """Returns, per group in `folder`, the (iccs, log_e) 25/50/75 percentiles."""
     data: dict[str, dict[str, list[float | int]]] = {}
@@ -1555,6 +1596,9 @@ def collect_percentile_points(
         data.setdefault(name, {}).setdefault("iccs", []).append(
             int(content["iccs_checked"])
         )
+    if resample:
+        for name, points in data.items():
+            resample_points(name, points["iccs"], points["log_e"])
 
     return [
         (
@@ -1566,11 +1610,27 @@ def collect_percentile_points(
     ]
 
 
+def resample_points(name: str, iccs: list[int | float], log_e: list[int | float]):
+    rd.seed(name)
+    resampled_iccs = []
+    resampled_log_e = []
+    sample_amount = 6
+    for i in range(len(iccs) * 100):
+        samples = rd.choices(range(len(iccs)), k=sample_amount)
+        longest = max(samples, key=lambda i: iccs[i])
+        best = max(samples, key=lambda i: log_e[i])
+        resampled_iccs.append(iccs[longest])
+        resampled_log_e.append(log_e[best])
+    iccs[:] = resampled_iccs[:]
+    log_e[:] = resampled_log_e[:]
+
+
 def plot_percentiles_all_datasets(
     save: bool = False,
     ylim: tuple[float, float] | None = None,
     suffix: str = "",
     runtime: bool = False,
+    resample: bool = False,
 ) -> None:
     base = "./results"
 
@@ -1587,7 +1647,7 @@ def plot_percentiles_all_datasets(
     )
 
     # other datasets use the remaining tab10 colors so they don't clash with greedy
-    other_colors = iter(plt.cm.tab10.colors[3:])  # type: ignore
+    other_colors = iter([plt.cm.tab10.colors[i] for i in [3, 4, 8, 9]])  # type: ignore
     dataset_colors = {
         dataset: (None if dataset == "greedy" else next(other_colors))
         for dataset in PERCENTILE_DATASETS
@@ -1611,10 +1671,11 @@ def plot_percentiles_all_datasets(
                 fits[time_folder] = load_time_fit(time_path)
             fit = fits[time_folder]
 
+        should_resample = resample and not dataset == "parallel_tempering"
         for i, (name, iccs_p, log_e_p) in enumerate(
-            collect_percentile_points(folder, namer)
+            collect_percentile_points(folder, namer, should_resample)
         ):
-            if is_greedy:
+            if is_greedy and not resample:
                 point_color = greedy_colors(name)
                 point_shape = greedy_shapes(name)
                 label = None  # greedy is covered by the color/shape legend below
@@ -1629,37 +1690,57 @@ def plot_percentiles_all_datasets(
             else:
                 x_p = iccs_p
 
-            plt.errorbar(
-                x_p[1],
-                log_e_p[1],
-                xerr=[[x_p[1] - x_p[0]], [x_p[2] - x_p[1]]],
-                yerr=[[log_e_p[1] - log_e_p[0]], [log_e_p[2] - log_e_p[1]]],
-                fmt=point_shape,
-                color=point_color,
-                ms=7,
-                capsize=3,
-                lw=2 if is_greedy else 1.5,
-                alpha=1.0,
-                label=label,
-                mec="w",
-            )
+            if is_greedy:
+                if not resample:
+                    plt.plot(
+                        x_p[1],
+                        log_e_p[1],
+                        point_shape,
+                        color=point_color,
+                        ms=7,
+                        lw=2 if is_greedy else 1.5,
+                        alpha=1.0,
+                        mec="w",
+                    )
+            else:
+                plt.errorbar(
+                    x_p[1],
+                    log_e_p[1],
+                    xerr=[[x_p[1] - x_p[0]], [x_p[2] - x_p[1]]],
+                    yerr=[[log_e_p[1] - log_e_p[0]], [log_e_p[2] - log_e_p[1]]],
+                    fmt=point_shape,
+                    color=point_color,
+                    ms=7,
+                    capsize=3,
+                    lw=2 if is_greedy else 1.5,
+                    alpha=1.0,
+                    label=label,
+                    mec="w",
+                    elinewidth=0.75,
+                    capthick=0.75,
+                )
 
     if greedy_plotted:
         greedy_colors.plot_legend()
         greedy_shapes.plot_legend()
 
-    plt.legend(ncol=2, fontsize="small")
+    plt.legend(fontsize="small")
     plt.xlabel("extrapolated runtime (s)" if runtime else "ICCs calculated")
     plt.ylabel("log(E)")
-    if runtime:
-        plt.title("Percentile points of all datasets")
+    if not runtime:
+        plt.title(
+            "Percentile points of all datasets" + (" resampled" if resample else "")
+        )
     else:
-        plt.title("Percentile points runtime compensated")
+        plt.title(
+            "Percentile points runtime compensated" + (" resampled" if resample else "")
+        )
     if ylim is not None:
         plt.ylim(ylim)
         plt.xlim(left=0)
     if save:
         file_name = "percentiles_runtime" if runtime else "percentiles_all"
+        file_name += "_resampled" if resample else ""
         plt.savefig(f"./results/plots/{file_name}{suffix}_{asctime()}.{EXPORT_FORMAT}")
     plt.show()
 
@@ -1678,12 +1759,15 @@ def percentiles_all_zoomed(save: bool = False) -> None:
 
 
 @app.command()
-def percentiles_runtime(save: bool = False, zoomed: bool = False) -> None:
+def percentiles_runtime(
+    save: bool = False, zoomed: bool = False, resample: bool = False
+) -> None:
     plot_percentiles_all_datasets(
         save,
         ylim=ZOOM_YLIM if zoomed else None,
         suffix="_zoomed" if zoomed else "",
         runtime=True,
+        resample=resample,
     )
 
 
