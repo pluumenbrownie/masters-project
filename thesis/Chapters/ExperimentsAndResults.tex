@@ -1,33 +1,98 @@
 \chapter{Experiments and results}\label{AER}
 
+\section{Implementation}
+To find the best MCM for a dataset, the \loge{} needs to be computed for many MCMs and ICCs. Equation~\ref{loge} shows that the contributions of each ICC in the MCM can be calculated independently and combined at the end. This also means that the \loge{} contributions of individual ICCs can be stored after they have been calculated the first time, by putting the \loge{} values in a hashmap with the ICCs as their keys. This prevents redundant calculations when the \loge{} of an ICC is requested multiple times, such as in computing the neighborhood of an MCM in the local search algorithms.
+
+The most important and compute intensive step of calculating the \loge{} of an ICC is calculating the prevalence of datapoints in the basis of the ICC. This corresponds to the inner product in Equation~\ref{loge}. To compute this, the original dataset is first turned into what can be called a histogram or a multiset of its datapoints by counting the occurrences of each unique datapoint in a hashmap. The datapoint-prevalence pairs in this hashmap can then be transformed to the basis of the ICC by performing an and operation between the datapoint and the ICC, and then combining the new points into a new hashmap. Datapoints which become identical in the new basis are added together. These new occurrence values can then be used to calculate the \loge{}.
+
+\begin{listing}[b]
+  \inputminted[
+    linenos,
+  ]{rust}{./Code/greedy_search.rs}
+  \caption{An example use of the mcm-finder-lib in Rust. This example uses the greedy solver with hierarchical merging as the initial solver and then refines it with 1000 steps of tabu search, followed by a local search.}
+\end{listing}
+
 \section{Algorithms and Heuristics}
 
 \subsection{Exhaustive}
 The simplest strategy for finding the best MCM for a dataset, is to try every combination of ICC's possible for the amount of variables in the dataset. This is as of now the only guaranteed way to find the globally optimal MCM for a dataset. While this naive algorithm works well enough on small systems, it scales poorly with the amount of variables in the system. Each variable added roughly doubles the amount of MCMs which need to be checked. The algorithm therefore scales as \(O(2^n)\), with \(n\) the amount of variables in the dataset. The algorithm is mostly an adaptation of the code by~\citet{bayesianinference}.
 
-\subsection{Greedy Algorithms}
+\begin{figure}[t]
+  \centering
+  \subcaptionbox{\label{greedy}}{
+    \includegraphics[height=5.5cm]{./Diagrams/Greedy.pdf}
+  }
+  \subcaptionbox{\label{merge}}{
+    \includegraphics[height=5.5cm]{./Diagrams/Merge.pdf}
+  }
+  \caption{(A) shows the how the different greedy algorithms can be combined, with the initial algorithms in the left block, and the refinement algorithms in the right block. Multiple refinement algorithms can be chained, which is why this block loops in on itself. (B) shows a schematic representation of the merging algorithm. An MCM gets inserted and attempts are made to merge the ICCs until no more improvements can be found. If the beam search is used, multiple candidate solutions graduate to the next round, which is shown by the dashed lines.}
+\end{figure}
+
+\subsection{Deterministic Algorithms}
 When the modeled systems become too large, the requirement of finding te globally optimal solution needs to be loosened. This allows for the use of algorithms such as the greedy algorithms described in this subsection. Greedy algorithms build or improve a solution in steps. The algorithm can perform a certain operation each step. All of the states a solution can reach within a single step are called the neighborhood of a solution. At each step, the state in the neighborhood which improves on the current solution is chosen and passed on to the next step. This is repeated until the solution cannot be improved anymore.
 
-A good example of a greedy algorithm is what we call the merge algorithm and is also called hierarchical merging in the paper by~\citet{bayesianinference}. In this algorithm, the MCM starts as system in which each variable is in its own ICC. These ICCs are then greedily merged together. To determine the best merge in the neighborhood, the algorithm needs to consider every combination of two ICCs. This is \(\frac{1}{2}n^2 - n\) comparisons in the worst case, and it has to run at the worst \(n\) steps, which gives this algorithm a complexity of \(O(n^3)\).
+A good example of a greedy algorithm is what we call the merge algorithm and is also called hierarchical merging in the paper by~\citet{bayesianinference}. In this algorithm, which is shown schematically in Figure~\ref{merge}, the MCM starts as system in which each variable is in its own ICC. These ICCs are then greedily merged together. To determine the best merge in the neighborhood, the algorithm needs to consider every combination of two ICCs. This is \(\frac{1}{2}n^2 - n\) comparisons in the worst case, and it has to run at the worst \(n\) steps, which gives this algorithm a complexity of \(O(n^3)\).
 
 Another example is what we call the constructive algorithm. This algorithm constructs solutions from an empty MCM. Variables are then added one by one, greedily picking whether to add the variable to one of the existing ICCs or to create a new one. The variables can be added in a fixed order, or the variable to add can be picked greedily. With a fixed order, the algorithm needs to consider at worst \(n\) ICCs for \(n\) steps, which gives this algorithm a complexity of \(O(n^2)\). The greedy order variant also needs to consider at worst \(n\) variables per step, so it has a complexity of \(O(n^3)\).
 % honestly not sure about these complexities they may be nonsense
 
-Lastly, there is the local search algorithm, though this procedure could also be classified as a heuristic. The local search algorithm can start with an arbitrary MCM, either a trivial one or a result from one of the previously explained algorithms. That MCM then gets improved by moving a single variable to a different or new ICC each step, continuing until no more improvements can be found. This does mean that this the amount of steps that this algorithm will take before reaching an optimum cannot be predicted beforehand. This means that an algorithmic complexity cannot be given for this algorithm/heuristic.
+\begin{figure}[t]
+  \centering
+  \includegraphics[height=5.5cm]{./Diagrams/Constructive.pdf}
+  \caption{A schematic representation of the constructive algorithm. The algorithm starts with an empty MCM and gradually adds variables one at a time in the chosen order into the ICC which results in the highest \loge{}. If the beam search is used, multiple candidate solutions graduate to the next round, which is shown by the dashed lines.}\label{constructive}
+\end{figure}
+
+Lastly, there is the local search algorithm, though this procedure could also be classified as a heuristic. The local search algorithm, shown in Figure~\ref{local}, can start with an arbitrary MCM, either a trivial one or a result from one of the previously explained algorithms. That MCM then gets improved by moving a single variable to a different or new ICC each step, continuing until no more improvements can be found. This does mean that this the amount of steps that this algorithm will take before reaching an optimum cannot be predicted beforehand. This means that an algorithmic complexity cannot be given for this algorithm/heuristic.
 
 The greedy behavior of the above algorithms often leads them to end up in local minima. This raises the question whether the algorithm would have avoided these local minima if it had taken a less optimal choice earlier in the process. To bring insight into this question, all of the greedy algorithms have the option to keep a list of the best found MCMs in a step. The neighborhoods of all of these MCMs is then searched to find a list of candidates for the next step. The maximum size of this list is called the beam size, and can be set by the user. This concept is borrowed from beam search, a lossy optimization of the exhaustive breadth-first search, in which only the best candidates in a step are kept and the rest discarded.
 
-\subsection{Metaheuristics}
-When algorithms or heuristics on their own cannot deliver a satisfactory result to a problem in a timely manner, it can be beneficial to employ the use of metaheuristics. Metaheuristics are processes with can guide or augment an underlying algorithm or heuristic to achieve better results. An example of this in our library is tabu search. This metaheuristic modifies the local search algorithm by adding a ``tabu list''. This is a list of ICCs which new candidate solutions cannot have. ICCs get added to this list, when they are left by the solution. In practice this means that, when a new solution gets accepted where a variable moves from one ICC to another, the old states of these ICCs gets added to the tabu list. The length of the tabu list is limited, meaning that previously banned ICCs become available again after a number of steps. This number will likely be slightly higher than the half of the tabu list length, as almost all modifications end up changing two ICCs at a time. The last modification to the local search algorithm is that tabu search is allowed to accept moves which make the held solution worse than before, if these moves are the only ones allowed by the tabu list. This has the consequence that it can force the algorithm to walk out of local minima and explore the surrounding solution space.
+When algorithms or heuristics on their own cannot deliver a satisfactory result to a problem in a timely manner, it can be beneficial to employ the use of metaheuristics. Metaheuristics are processes with can guide or augment an underlying algorithm or heuristic to achieve better results. An example of this in our library is tabu search.~\cite{tabu} This metaheuristic, shown in Figure~\ref{tabu}, modifies the local search algorithm by adding a ``tabu list''. This is a list of ICCs which new candidate solutions cannot have. ICCs get added to this list, when they are left by the solution. In practice this means that, when a new solution gets accepted where a variable moves from one ICC to another, the old states of these ICCs gets added to the tabu list. The length of the tabu list is limited, meaning that previously banned ICCs become available again after a number of steps. This number will likely be slightly higher than the half of the tabu list length, as almost all modifications end up changing two ICCs at a time. The last modification to the local search algorithm is that tabu search is allowed to accept moves which make the held solution worse than before, if these moves are the only ones allowed by the tabu list. This has the consequence that it can force the algorithm to walk out of local minima and explore the surrounding solution space.
 
+Our implementation of the greedy algorithm is shown in Figure~\ref{greedy}. The greedy algorithms are split into two categories: initial algorithms and refinement algorithms. The initial algorithms need their starting MCM to be in a specific configuration: trivial for the merge and empty for the constructive. This means that they must be the first algorithm in the chain. The initial solver block also allows for passing a trivial MCM or a result from a previous algorithm to passed onto the refinement algorithms. These algorithms can take any arbitrary input, including those from themselves. This means that multiple refinement algorithms can be chained. All of this makes it possible to, for example, start with a merge algorithm, pass the result on to a tabu search, and then pass that result into a local algorithm with a beam of 100. 
+
+\begin{figure}[t]
+  \centering
+  \makebox[\textwidth][c]{\subcaptionbox{\label{local}}{
+    \includegraphics[height=5cm]{./Diagrams/Local.pdf}
+  }
+  \subcaptionbox{\label{tabu}}{
+    \includegraphics[height=5cm]{./Diagrams/Tabu.pdf}
+  }}
+  \caption{(A) shows the local algorithm. The algorithm starts with an arbitrary MCM and attempts to improve it by moving a single variable to a new ICC each step, continuing until no improvements can be found. (B) shows the tabu algorithm. This is an adaptation on the local algorithm, where ICCs are placed in a ``tabu list'' when they are left. ICCs in the list cannot be visited as long as they are in the list. When new ICCs are added, old ICCs can be dequeued from the list and become available again if the list is full.}
+\end{figure}
+
+\subsection{Stochastic Algorithms}
 The following metaheuristics all use a strategy of making a random mutation to an existing solution and then accepting or rejecting this random mutation based on some criteria. The mutation performed on the existing solution is generated the same way for all of the following metaheuristics. The generated mutation can be one of three possible kinds: a split, merge, or swap. The swap is almost identical to the moves performed by the local search explained in the previous section; a random variable is moved to a different or new ICC. The merge mutation merges two random ICCs together, similarly to the operation performed by the merge search. The split mutation selects a random amount of variables from an ICC and splits them off into a new ICC. These three categories are generally chosen with equal probability, except in the edge cases of a trivial or one-ICC system, in which case merge or split is chosen, respectively.
 
-The simplest heuristic to build with this mutation principle is the hill climbing heuristic. This heuristic uses the accepting criteria that a mutation can only be accepted if the solution after the mutation has a better \loge{} than before. This causes the solution to climb up in solution space, until it reaches a local maximum. Because the mutations are generated randomly, the heuristic will often converge on different minima every time it is run, but it lacks the ability to walk out of these minima to explore the surrounding solution space. For better exploration, it needs to be augmented so that the solution can accept temporarily worse solutions.
+The simplest heuristic to build with this mutation principle is the hill climbing heuristic, which is shown in Figure~\ref{lahc}. This heuristic uses the accepting criteria that a mutation can only be accepted if the solution after the mutation has a better \loge{} than before. This causes the solution to climb up in solution space, until it reaches a local maximum. Because the mutations are generated randomly, the heuristic will often converge on different minima every time it is run, but it lacks the ability to walk out of these minima to explore the surrounding solution space. For better exploration, it needs to be augmented so that the solution can accept temporarily worse solutions.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[height=5.5cm]{./Diagrams/Lahc.pdf}
+  \caption{A schematic representation of the late acceptance hill climbing algorithm. The algorithm generates a candidate by applying one of three mutations: swap, merge or split. If the mutation improves on the previous solution, the candidate gets accepted immediately. If it is worse, it is compared to the first previous solution in the queue and accepted if it improves over that solution. Solutions accepted via both paths get added to the back of the queue and the first solution gets dequeued if the queue is at the set length.}\label{lahc}
+\end{figure}
 
 Late acceptance hill climbing is a metaheuristic which tries to implement this behavior. This is a technique first published by~\citet{lateAcceptanceHillClimbing}. The ``late acceptance'' in the name refers to which previous solution is used in its acceptance criteria. While the normal hill climbing heuristic only accepts moves if the resulting solution improves over the previous state, in late acceptance hill climbing improving states are added to a queue. New candidate solutions are compared to the first configuration in the queue, the length of which is set by the user. When a configuration is found which improves over the first entry in the queue, the first entry is removed from the queue and the current configuration is added to the back.
 
+\begin{figure}[t]
+  \centering
+  \makebox[\textwidth][c]{\subcaptionbox{\label{annealing}}{
+    \includegraphics[height=5cm]{./Diagrams/Annealing.pdf}
+    }
+    \subcaptionbox{\label{adaptive}}{
+    \includegraphics[height=5cm]{./Diagrams/Adaptive Annealing.pdf}
+  }}
+  \caption{(A) shows the simulated annealing algorithm. The algorithm generates a candidate by applying one of three mutations: swap, merge or split. If the mutation improves on the previous solution, the candidate gets accepted immediately. If it is worse, it randomly gets accepted with the probability in Equation~\ref{bolzmann}. (B) shows the adaptive simulated annealing algorithm. This augments the normal simulated annealing algorithm by counting successive candidate rejections. If 100 consecutive rejections happen, the temperature gets reset to the 0.95 times the starting temperature.}
+\end{figure}
+
 The delay between adding improving states to the queue and using them for acceptance evaluation allows this heuristic to avoid non-optimal local minima. A user of the heuristic can tune the convergence speed by setting the length of the acceptance queue; a longer queue slows the convergence speed of the heuristic and can lead to better results, at the cost of a longer runtime. The length of the queue is the only tunable variable in this heuristic, which makes it very simple to use. The heuristic may also self adapt to the problem it is used on, due to the feedback provided by the values added to the queue.
 % "self regulate" different word? This is a bad sentence.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{./Figures/Annealing_temp_curves.pdf}
+  \caption{Plots of comparable length of the temperature curves used by the simulated annealing algorithm.}\label{annealTemps}
+\end{figure}
 
 % \paragraph*{Simulated Annealing:}
 The simulated annealing metaheuristic solves the same problem in a different way. This algorithm is a staple in the world of optimization algorithms and has been independently discovered a few times, likely due to its natural origins.~\cite{annealingKirkpatrick,annealingCerny} In this metaheuristic, mutations are always accepted when they improve over the previous result, but are only accepted with a probability based on the Bolzmann-Gibbs distribution. The probability of acceptance can be given as
@@ -40,30 +105,29 @@ The simulated annealing metaheuristic solves the same problem in a different way
 \end{equation}
 where \(\Delta E\), normally the change in energy between two physical systems, is in our case the change in \loge{} between two MCMs. \(T\) is the temperature of the system, which for simulated annealing is a variable which increases the probability of accepting worsening moves. The temperature variable starts at a high value and gets gradually lowered over time, making the search gradually more local.
 
-Our library allows the user to construct a custom cooling schedule which works best for the system that they want to analyze. This schedule can consist of segments with geometric, logarithmic and linear cooling, or a period of constant temperature. Additionally, there is the sigmoid curve, given by \begin{align}
+Our library allows the user to construct a custom cooling schedule which works best for the system that they want to analyze. This schedule can consist of segments with geometric, logarithmic and linear cooling, or a period of constant temperature. Additionally, there is the sigmoid curve, given by
+\begin{align}
   T_i = \frac{T_0}{1 + \exp\left( \frac{a n_i - b \cdot n_\text{tot}}{n_\text{tot}} \right)}\text{,}
-\end{align} with \(a\) a parameter to set the steepness of the slope in the sigmoid, \(b\) the step at which the curve should be at \(\frac{1}{2} T_0\) and \(c\) the decay constant of the eventual exponential decay. 
+\end{align} with \(a\) a parameter to set the steepness of the slope in the sigmoid, \(b\) the step at which the curve should be at \(\frac{1}{2} T_0\) and \(c\) the decay constant of the eventual exponential decay.
 
 This simulated annealing implementation can not increase the temperature, however. To investigate whether reheating the simulated annealing system gives better result, we also created the adaptive annealing solver. This solver uses an exponential cooling schedule. When the solver runs a given amount of mutations without accepting an improvement, the temperature gets set to a fraction of the original temperature. The reset fraction also decreases exponentially every time it is applied, with a value set by the user. The solver stops when the temperature falls below a given point.
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{./Diagrams/Parallel Tempering.pdf}
+  \caption{A schematic representation of the parallel tempering algorithm. The parallel tempering algorithm works with multiple temperature pools, four in this diagram, which have different temperature. The algorithm works in rounds. In each round, the pools perform a set amount, here 32, random Metropolis steps, which are accepted according to Equation~\ref{bolzmann}. After each round, there is a shuffle, where the pools can swap their candidate solutions with a probability given by Equation~\ref{parEquation}.}\label{parallel}
+\end{figure}
+
 The final solver covered in this report is the parallel tempering solver, a technique based on the same principles as simulated annealing discussed above.~\cite{parallelTempering1, parallelTempering2,parallelTempering3} Parallel tempering also uses the Bolzmann-Gibbs based distribution from Equation~\ref{bolzmann}, but it does not change the temperature over time. Instead, there are multiple pools which have differing temperatures. The solutions developing in these pools can attempt to swap with each other with a probability given by
-\begin{equation}
+\begin{equation}\label{parEquation}
   P(r_i \rightarrow r_j) = \min(1, \exp(\Delta \beta \Delta E))
 \end{equation}
 where \(P(r_i \rightarrow r_j)\) is the probability that the pools \(r_i\) and \(r_j\) swap their systems, \(\Delta \beta = \frac{1}{T_j} - \frac{1}{T_i}\) is the difference of the inverse temperatures and \(\Delta\) is the difference in \loge{} between the two systems.~\cite{parallelTemperingSwapprob} These swaps can be performed with their direct temperature neighbors, alternating between which neighbor pairs are selected, or with randomly selected pairs, which could give better results at high pool counts.~\cite{parallelTemperingPairs}
 
 In parallel tempering, it is important that the systems swap freely between temperature pools. To achieve this behavior with our library, the user can set the amount of pools \(M\), the minimum temperature \(T_0\) and the maximum temperature \(T_m\) of the pools, and the curve of the interpolated pool temperatures. The available curves are taken from \citet{parallelTemperingSwapprob} and are; linear, given by \(T_i = T_0 + (T_m - T_0) \cdot \frac{i}{M-1}\); inverse linear, given by \(\frac{1}{T_i} = \frac{1}{T_m} + \left( \frac{1}{T_0} - \frac{1}{T_m} \right) \cdot \frac{i}{M-1} \); geometric, given by \( T_i = T_0 \cdot R^i \), with \(R = \left(\frac{T_m}{T_0}\right)^{i/(M-1)}\); and exponential, given by \(T_i = \exp(\ln(T_0) + (\ln(T_m) - \ln(T_0)) \cdot \frac{i}{M-1})\). Finally, there is also the option to input a custom temperature sequence.
 
-\section{Implementation}
-To find the best MCM for a dataset, the \loge{} needs to be computed for many MCMs and ICCs. Equation~\ref{loge} shows that the contributions of each ICC in the MCM can be calculated independently and combined at the end. This also means that the \loge{} contributions of individual ICCs can be stored after they have been calculated the first time, by putting the \loge{} values in a hashmap with the ICCs as their keys. This can save a lot of computation time when the \loge{} of an ICC is requested multiple times, such as in computing the neighborhood of an MCM in the local search algorithms.
-
-The most important and compute intensive step of calculating the \loge{} of an ICC is calculating the prevalence of datapoints in the basis of the ICC. This corresponds to the inner product in Equation~\ref{loge}. To compute this, the original dataset is first turned into what can be called a histogram or a multiset of its datapoints by counting the occurrences of each unique datapoint in a hashmap. The datapoint-prevalence pairs in this hashmap can then be transformed to the basis of the ICC by performing an and operation between the datapoint and the ICC, and then combining the new points into a new hashmap. Datapoints which become identical in the new basis are added together. These new occurrence values can then be used to calculate the \loge{}. 
-
-\begin{listing}[b]
-  \inputminted[
-    linenos,
-    ]{rust}{./Code/greedy_search.rs}
-  \caption{An example use of the mcm-finder-lib in Rust. This example uses the greedy solver with hierarchical merging as the initial solver and then refines it with 1000 steps of tabu search, followed by a local search.}
-\end{listing}
-
-The library is build out of modular components using Rust's trait system.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{./Figures/Parallel_tempering_temps.pdf}
+  \caption{The pool temperature curves available to the parallel tempering algorithm.}\label{parTemps}
+\end{figure}

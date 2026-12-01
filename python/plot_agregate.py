@@ -183,7 +183,9 @@ class AnnealingDeclutter:
 
     def exp(self, tag) -> float:
         decay = find_floats(tag)[0] * 0.001
-        if tag[0] == "0":
+        if tag[0:2] == "00":
+            decay /= 100.0
+        elif tag[0] == "0":
             decay /= 10.0
         return decay
 

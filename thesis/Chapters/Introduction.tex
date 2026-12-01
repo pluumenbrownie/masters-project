@@ -10,6 +10,12 @@ The flexibility of spin models allows for the construction of arbitrarily comple
 \section{Minimally Complex Models}
 With this knowledge, the concept of the Minimally Complex Model (MCM) has been developed.~\cite{bayesianinference} In an MCM, variables are divided into groups called Independent Complete Components. As the name suggests, these ICCs have no interactions between each other, but are complete internally. This means that every interaction between states of any order is included in the model, from interactions of only a single spin to one which contains all variables in the ICC.\@ By quantifying the complexity of a given MCM for a dataset, an algorithmic search can then be performed to find which MCM fits the dataset best. 
 
+\begin{figure}[t]
+  \centering
+  \includegraphics{./Diagrams/MCM.pdf}
+  \caption{A graphical explanation of Minimally Complex Models, with two example configurations. Both configurations are represented as their binary representation at the top, where each row of numbers in the MCM corresponds to an Independent Complete Component and each column represents a variable. Below is a representation of all of the interactions that each MCM represents.}\label{mcm}
+\end{figure}
+
 The complexity can be quantified by calculating the Bayesian evidence, or marginal likelihood, for the combination of an MCM and the dataset. The evidence of an MCM is given by
 \begin{equation}\label{loge}
   P(\hat{s}|\mathcal{M})= \frac{1}{2^{N(n-r)}} \prod_{a \in \mathcal{A}} \left[ \frac{\Gamma(2^{r_{a} - 1})}{\Gamma(N+2^{r_{a} -1})} \prod_{b_{a} } \left[ \frac{\Gamma(k_{b_{a} }+\frac{1}{2})}{\Gamma\left( \frac{1}{2} \right)} \right] \right]

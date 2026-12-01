@@ -1,5 +1,5 @@
 import csv
-from math import ceil, log
+from math import ceil, exp, log
 from typing import Annotated
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator, FixedLocator
@@ -372,6 +372,126 @@ def log_e_hill_climbing(
 
     if save:
         plt.savefig(f"./results/log_e_hill_climbing_{(asctime())}.svg")
+    if show:
+        plt.show()
+
+
+@app.command()
+def annealing_temps(
+    save: bool = False,
+    show: Annotated[bool, typer.Option(hidden=True)] = True,
+) -> None:
+    expo = exponential()
+    logar = logarithmic()
+    lin = linear()
+    sig = sigmoid()
+
+    fig = plt.figure(figsize=(8, 5))
+    plt.plot(range(len(logar)), logar, label="logarithmic")
+    plt.plot(range(len(expo)), expo, label="exponential")
+    plt.plot(range(len(lin)), lin, label="linear")
+    plt.plot(range(len(sig)), sig, label="sigmoid")
+
+    plt.xlabel("step")
+    plt.ylabel("T")
+    plt.ylim((-1_000, 100_100))
+    plt.xlim((-200, 100_000))
+    plt.title("Simulated Annealing Temperature Curves")
+    plt.legend()
+    if save:
+        plt.savefig(f"./results/plots/annealing_temp_curves_{(asctime())}.pdf")
+    if show:
+        plt.show()
+
+
+def exponential() -> list[float]:
+    start = 100_000.0
+    end = 0.0001
+    per_step = 0.0002
+    temp = start 
+    temps = []
+    while temp > end:
+        temps.append(temp)
+        temp -= temp * per_step
+    return temps
+
+
+def logarithmic() -> list[float]:
+    start = 1_000_000.0
+    end = 10.0
+    step = 0
+    temp = start 
+    temps = []
+    while temp > end:
+        temps.append(temp)
+        temp = start / (1.0 + step)
+        step += 1
+    return temps
+
+
+def linear() -> list[float]:
+    start = 100_000.0
+    end = 0.1
+    slope = 1.0
+    temp = start 
+    temps = []
+    while temp > end:
+        temps.append(temp)
+        temp -= slope
+    return temps
+
+
+def sigmoid() -> list[float]:
+    start = 100_000.0
+    a = 100.0 / 3.0
+    b = 0.3
+    c = 0.7
+    ntot = 100_000
+    step = 0
+    temp = start 
+    temps = []
+    while step < ntot:
+        temps.append(temp)
+        number = (a * (step - b * ntot)/ntot)
+        temp = start / (1.0 + exp(number)**c)
+        step += 1
+    return temps
+
+
+@app.command()
+def parallel_temps(
+    save: bool = False,
+    show: Annotated[bool, typer.Option(hidden=True)] = True,
+) -> None:
+    max_temp = 900.0
+    min_temp = 0.1
+    pools = 12
+
+    lin = [min_temp + (max_temp - min_temp) * (i / (pools-1)) for i in range(pools)]
+    lin.reverse()
+
+    inv_lin = [1/(1/max_temp + (1/min_temp - 1/max_temp) * (i / (pools-1))) for i in range(pools)]
+    # inv_lin.reverse()
+
+    r = (max_temp/min_temp)**(1/(pools-1))
+    geo = [min_temp * r**i for i in range(pools)]
+    geo.reverse()
+
+    expo = [exp(log(min_temp) + (log(max_temp) - log(min_temp)) * (i / (pools-1))) for i in range(pools)]
+    expo.reverse()
+
+    fig = plt.figure(figsize=(8, 5))
+    plt.bar([x-0.3 for x in range(pools)], lin, width=0.2, label="linear")
+    plt.bar([x-0.1 for x in range(pools)], expo, width=0.2, label="exponential")
+    plt.bar([x+0.1 for x in range(pools)], geo, width=0.2, label="geometric")
+    plt.bar([x+0.3 for x in range(pools)], inv_lin, width=0.2, label="inverse linear")
+
+    plt.xlabel("Pool")
+    plt.ylabel("T")
+    plt.title("Parallel Tempering Pool Temperatures")
+    plt.legend()
+    if save:
+        plt.savefig(f"./results/plots/parallel_tempering_temps_{(asctime())}.pdf")
     if show:
         plt.show()
 
