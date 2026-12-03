@@ -1,10 +1,7 @@
 use std::{
-    char::ToLowercase,
     collections::{HashMap, VecDeque},
-    default,
     marker::Sized,
     num::NonZero,
-    ops::{ControlFlow, RangeBounds},
     path::Path,
     time::Instant,
 };
@@ -35,10 +32,7 @@ pub struct LogeMCM {
 
 impl LogeMCM {
     pub fn new(mcm: MinimallyComplexModel, log_e: f64) -> Self {
-        Self {
-            mcm,
-            log_e,
-        }
+        Self { mcm, log_e }
     }
 
     pub fn calculate<T: Dataset>(
@@ -47,10 +41,7 @@ impl LogeMCM {
         log_e_cache: &mut Option<HashMap<FixedBitSet, f64>>,
     ) -> Self {
         let log_e = mcm.log_e(dataset, log_e_cache);
-        Self {
-            mcm,
-            log_e,
-        }
+        Self { mcm, log_e }
     }
 }
 
@@ -590,7 +581,10 @@ impl GreedySolver {
         beam_size: usize,
     ) -> Bar {
         let mut progress = tqdm!(total = iterator.len() * beam_size, disable = self.silent);
-        let mut current_gen = vec![LogeMCM {mcm: current_solution.clone(), log_e: 0.0}];
+        let mut current_gen = vec![LogeMCM {
+            mcm: current_solution.clone(),
+            log_e: 0.0,
+        }];
 
         for var in iterator {
             let mut next_gen = vec![];
@@ -604,7 +598,7 @@ impl GreedySolver {
                         new_candidate[var] = c;
                         let mcm = MinimallyComplexModel::from_vector(new_candidate);
                         let log_e = mcm.log_e(&self.dataset, log_e_cache);
-                        LogeMCM{mcm, log_e}
+                        LogeMCM { mcm, log_e }
                     })
                     .collect();
 
@@ -641,7 +635,10 @@ impl GreedySolver {
             total = self.dataset.variables() * beam_size,
             disable = self.silent
         );
-        let mut current_gen = vec![LogeMCM {mcm: current_solution.clone(), log_e: 0.0}];
+        let mut current_gen = vec![LogeMCM {
+            mcm: current_solution.clone(),
+            log_e: 0.0,
+        }];
 
         for _ in 0..self.dataset.variables() {
             let mut next_gen = vec![];
@@ -737,23 +734,14 @@ impl GreedySolver {
     }
 }
 
-fn add_to_next_gen(
-    beam_size: usize,
-    next_gen: &mut Vec<LogeMCM>,
-    candidate: LogeMCM,
-) {
+fn add_to_next_gen(beam_size: usize, next_gen: &mut Vec<LogeMCM>, candidate: LogeMCM) {
     // no duplicates
-    if next_gen
-        .iter()
-        .all(|o: &LogeMCM| o.mcm != candidate.mcm)
-    {
+    if next_gen.iter().all(|o: &LogeMCM| o.mcm != candidate.mcm) {
         // guaranteed push if list is not full
         if next_gen.len() >= beam_size {
             let last_next = next_gen.last();
             // if the worst solution of the full list is better, don't add the new one
-            if last_next
-                .is_some_and(|o: &LogeMCM| o.log_e.total_cmp(&candidate.log_e).is_ge())
-            {
+            if last_next.is_some_and(|o: &LogeMCM| o.log_e.total_cmp(&candidate.log_e).is_ge()) {
                 return;
             }
             next_gen.pop();

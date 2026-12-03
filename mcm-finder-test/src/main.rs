@@ -80,8 +80,9 @@ fn main() -> Result<()> {
         Commands::ParallelRandomSwaps => parallel::parallel_tempering_random_swaps()?,
         Commands::ParallelChangePeaks => {
             let result = rayon::join(
-            parallel::parallel_tempering_hotter_peak,
-            parallel::parallel_tempering_colder_peak);
+                parallel::parallel_tempering_hotter_peak,
+                parallel::parallel_tempering_colder_peak,
+            );
             result.0?;
             result.1?;
         }

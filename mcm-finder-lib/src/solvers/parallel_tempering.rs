@@ -7,23 +7,19 @@ use std::{
     time::Instant,
 };
 
-use annolog::{Collector, CollectorEvent};
+use annolog::CollectorEvent;
 use dashmap::DashMap;
 use fixedbitset::FixedBitSet;
 use kdam::{Bar, BarExt, par_tqdm};
-use rand::{
-    RngExt,
-    rngs::ThreadRng,
-    seq::{IteratorRandom, SliceRandom},
-};
+use rand::{RngExt, rngs::ThreadRng, seq::SliceRandom};
 use rayon::prelude::*;
 use serde::Serialize;
 
 use crate::{
-    dataset::{Dataset, simple::VecDataset},
+    dataset::Dataset,
     logger::{SolverEvent, SolverEventSender},
     mcm::{
-        MCMData, MinimallyComplexModel, MutationEvent, MutationType, ParLogEResult,
+        MCMData, MinimallyComplexModel, MutationEvent, MutationType,
         icc::IndependentCompleteComponent,
     },
     mcm_error::MCMError,
@@ -67,7 +63,7 @@ pub struct ParallelTemperingSolver<T: Dataset> {
     acception_fraction: f64,
     arbitrary_swaps: bool,
     count_non_cached: bool,
-    boost_variable: f64, 
+    boost_variable: f64,
     tabu_list: Option<NonZeroUsize>,
     silent: bool,
     sender: Option<SolverEventSender>,
@@ -599,8 +595,8 @@ impl TemperPool {
         let probability = ((1.0 / other.temperature - 1.0 / self.temperature)
             * -(other_log_e - self_log_e)
             / self.boost_variable)
-        .exp()
-        .min(1.0);
+            .exp()
+            .min(1.0);
         let accepted = rng.random_bool(probability);
         if accepted {
             mem::swap(&mut self.mcm, &mut other.mcm);

@@ -8,7 +8,6 @@ use mcm_finder_lib::{
         AdaptiveAnnealingSolver,
         AnnealingStarter::{External, Trivial},
         AnnealingTemperature, SimulatedAnnealingSolver, Solver, SolverReport,
-        TempType::Heating,
     },
 };
 
@@ -16,7 +15,7 @@ use kdam::par_tqdm;
 use miette::{IntoDiagnostic, Result};
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 
-use crate::{Commands::HeatingTest, gen_id};
+use crate::gen_id;
 
 pub(crate) fn annealing_length() -> Result<()> {
     let dataset = Path::new("mcm-finder-lib/tests/data/MNIST11.sorted");

@@ -1,19 +1,11 @@
-use std::{
-    cell::{LazyCell, OnceCell},
-    default,
-    fs::File,
-    ops::{Deref, DerefMut},
-    path::{Path, PathBuf},
-    process::id,
-    sync::{Arc, Mutex, RwLock, mpsc::Sender},
-};
+use std::{cell::LazyCell, fs::File, path::PathBuf, sync::mpsc::Sender};
 
 use annolog::*;
 use csv::Writer;
 
 use crate::{
-    mcm::{MCMData, MutationEvent},
-    solvers::{AnnealingData, GreedyData, HillClimbingData, ParTempData, SwapEvent},
+    mcm::MCMData,
+    solvers::{AnnealingData, GreedyData, HillClimbingData, ParTempData},
 };
 
 #[derive(Debug, Clone)]
@@ -96,7 +88,6 @@ impl Handler<SolverEvent> for ParTempHandler {
 }
 
 pub struct McmHandler {
-    iteration: usize,
     mutation_history_file: LazyCell<Writer<File>>,
     log_e_file: LazyCell<Writer<File>>,
 }
@@ -104,7 +95,6 @@ pub struct McmHandler {
 impl Default for McmHandler {
     fn default() -> Self {
         McmHandler {
-            iteration: 0,
             mutation_history_file: LazyCell::new(|| {
                 csv::Writer::from_path("./results/mutation_history.csv").unwrap()
             }),
@@ -136,14 +126,12 @@ impl Handler<SolverEvent> for McmHandler {
 }
 
 pub struct GreedyHandler {
-    iteration: usize,
     log_e_file: LazyCell<Writer<File>>,
 }
 
 impl Default for GreedyHandler {
     fn default() -> Self {
         GreedyHandler {
-            iteration: 0,
             log_e_file: LazyCell::new(|| {
                 csv::Writer::from_path("./results/log_e_greedy.csv").unwrap()
             }),
@@ -154,7 +142,6 @@ impl Default for GreedyHandler {
 impl GreedyHandler {
     pub fn with_paths(log_e_file: PathBuf) -> Self {
         GreedyHandler {
-            iteration: 0,
             log_e_file: LazyCell::from(csv::Writer::from_path(log_e_file).unwrap()),
         }
     }
@@ -174,14 +161,12 @@ impl Handler<SolverEvent> for GreedyHandler {
 }
 
 pub struct AnnealingHandler {
-    iteration: usize,
     log_e_file: LazyCell<Writer<File>>,
 }
 
 impl Default for AnnealingHandler {
     fn default() -> Self {
         AnnealingHandler {
-            iteration: 0,
             log_e_file: LazyCell::new(|| {
                 csv::Writer::from_path("./results/log_e_annealing.csv").unwrap()
             }),
@@ -192,7 +177,6 @@ impl Default for AnnealingHandler {
 impl AnnealingHandler {
     pub fn with_paths(log_e_file: PathBuf) -> Self {
         AnnealingHandler {
-            iteration: 0,
             log_e_file: LazyCell::from(csv::Writer::from_path(log_e_file).unwrap()),
         }
     }
@@ -212,14 +196,12 @@ impl Handler<SolverEvent> for AnnealingHandler {
 }
 
 pub struct HillClimbingHandler {
-    iteration: usize,
     log_e_file: LazyCell<Writer<File>>,
 }
 
 impl Default for HillClimbingHandler {
     fn default() -> Self {
         HillClimbingHandler {
-            iteration: 0,
             log_e_file: LazyCell::new(|| {
                 csv::Writer::from_path("./results/log_e_hill_climbing.csv").unwrap()
             }),
@@ -230,7 +212,6 @@ impl Default for HillClimbingHandler {
 impl HillClimbingHandler {
     pub fn with_paths(log_e_file: PathBuf) -> Self {
         HillClimbingHandler {
-            iteration: 0,
             log_e_file: LazyCell::from(csv::Writer::from_path(log_e_file).unwrap()),
         }
     }

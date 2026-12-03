@@ -3,12 +3,11 @@ use std::{cell::RefCell, collections::HashMap, num::NonZero, path::Path, time::I
 use fixedbitset::FixedBitSet;
 use kdam::{BarExt, tqdm};
 use rand::{RngExt, rngs::ThreadRng};
-use ron::de;
 
 use crate::{
-    dataset::{Dataset, simple::VecDataset},
+    dataset::Dataset,
     logger::SolverEventSender,
-    mcm::{MCMData::LogE, MinimallyComplexModel},
+    mcm::MinimallyComplexModel,
     mcm_error::MCMError,
     solvers::{
         AnnealingData, AnnealingLogE, AnnealingStarter, get_log_e_cache,

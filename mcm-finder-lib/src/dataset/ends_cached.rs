@@ -13,7 +13,6 @@ use crate::{
     dataset::{
         datacontainer::{DataContainer, DataVec},
         ends::{Ends, get_ends_cache_location},
-        resize_mask,
     },
     mcm_error::MCMError,
 };

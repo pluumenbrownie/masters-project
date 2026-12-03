@@ -9,18 +9,13 @@ use std::{
 };
 
 use fixedbitset::FixedBitSet;
-use itertools::Itertools;
-use miette::NamedSource;
 use statrs::function::gamma::ln_gamma;
 
-use super::{
-    Dataset, DefaultState, get_and_check_unique_symbols, line_length_tracker, verify_ascii,
-};
+use super::{Dataset, get_and_check_unique_symbols, line_length_tracker};
 use crate::{
     dataset::{
         AhashState,
         datacontainer::{DataContainer, DataMap, DataVec},
-        resize_mask,
     },
     mcm_error::MCMError,
 };

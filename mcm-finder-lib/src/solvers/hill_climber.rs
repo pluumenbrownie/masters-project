@@ -7,13 +7,12 @@ use std::{
 
 use annolog::CollectorEvent;
 use kdam::{BarExt, tqdm};
-use rand::RngExt;
 use serde::Serialize;
 
 use crate::{
-    dataset::{Dataset, simple::VecDataset},
+    dataset::Dataset,
     logger::{SolverEvent, SolverEventSender},
-    mcm::{MCMData::LogE, MinimallyComplexModel},
+    mcm::MinimallyComplexModel,
     mcm_error::MCMError,
     solvers::{
         AnnealingStarter, get_log_e_cache,

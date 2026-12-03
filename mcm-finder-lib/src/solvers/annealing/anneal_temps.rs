@@ -5,7 +5,7 @@ pub enum TempType {
     Linear { slope: f64 },
     Sigmoid { a: f64, b: f64, c: f64, ntot: f64 },
     Constant { steps: usize },
-    Heating { per_step: f64, steps: usize }
+    Heating { per_step: f64, steps: usize },
 }
 
 #[derive(Debug, Clone)]

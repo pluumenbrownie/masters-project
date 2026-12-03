@@ -75,7 +75,8 @@ pub(crate) fn parallel_tempering() -> Result<()> {
             let (collector, sender) = CollectorBuilder::<SolverEvent>::new()
                 .with_handler(mcm_finder_lib::logger::ParTempHandler::with_paths(
                     format!("./{FOLDER}/log_e_{curve_name}_{per_shuffle}_+1_{id}.csv").into(),
-                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_{id}.csv").into(),
+                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_{id}.csv")
+                        .into(),
                     format!("./{FOLDER}/mcm_id_{curve_name}_{per_shuffle}_+1_{id}.csv").into(),
                 ))
                 .build();
@@ -93,7 +94,9 @@ pub(crate) fn parallel_tempering() -> Result<()> {
                 .set_arbitrary_swaps(false);
             let result = solver.solve();
             result
-                .save_json(format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_{id}.json").into())
+                .save_json(
+                    format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_{id}.json").into(),
+                )
                 .into_diagnostic()?;
             Ok(())
         },
@@ -129,7 +132,8 @@ pub(crate) fn parallel_tempering_shorter() -> Result<()> {
             let (collector, sender) = CollectorBuilder::<SolverEvent>::new()
                 .with_handler(mcm_finder_lib::logger::ParTempHandler::with_paths(
                     format!("./{FOLDER}/log_e_{curve_name}_{per_shuffle}_-1_{id}.csv").into(),
-                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_-1_{id}.csv").into(),
+                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_-1_{id}.csv")
+                        .into(),
                     format!("./{FOLDER}/mcm_id_{curve_name}_{per_shuffle}_-1_{id}.csv").into(),
                 ))
                 .build();
@@ -147,7 +151,9 @@ pub(crate) fn parallel_tempering_shorter() -> Result<()> {
                 .set_arbitrary_swaps(false);
             let result = solver.solve();
             result
-                .save_json(format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_-1_{id}.json").into())
+                .save_json(
+                    format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_-1_{id}.json").into(),
+                )
                 .into_diagnostic()?;
             Ok(())
         },
@@ -183,7 +189,8 @@ pub(crate) fn parallel_tempering_less_short() -> Result<()> {
             let (collector, sender) = CollectorBuilder::<SolverEvent>::new()
                 .with_handler(mcm_finder_lib::logger::ParTempHandler::with_paths(
                     format!("./{FOLDER}/log_e_{curve_name}_{per_shuffle}_-0_{id}.csv").into(),
-                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_-0_{id}.csv").into(),
+                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_-0_{id}.csv")
+                        .into(),
                     format!("./{FOLDER}/mcm_id_{curve_name}_{per_shuffle}_-0_{id}.csv").into(),
                 ))
                 .build();
@@ -201,7 +208,9 @@ pub(crate) fn parallel_tempering_less_short() -> Result<()> {
                 .set_arbitrary_swaps(false);
             let result = solver.solve();
             result
-                .save_json(format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_-0_{id}.json").into())
+                .save_json(
+                    format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_-0_{id}.json").into(),
+                )
                 .into_diagnostic()?;
             Ok(())
         },
@@ -237,7 +246,8 @@ pub(crate) fn parallel_tempering_longer() -> Result<()> {
             let (collector, sender) = CollectorBuilder::<SolverEvent>::new()
                 .with_handler(mcm_finder_lib::logger::ParTempHandler::with_paths(
                     format!("./{FOLDER}/log_e_{curve_name}_{per_shuffle}_+2_{id}.csv").into(),
-                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+2_{id}.csv").into(),
+                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+2_{id}.csv")
+                        .into(),
                     format!("./{FOLDER}/mcm_id_{curve_name}_{per_shuffle}_+2_{id}.csv").into(),
                 ))
                 .build();
@@ -255,7 +265,9 @@ pub(crate) fn parallel_tempering_longer() -> Result<()> {
                 .set_arbitrary_swaps(false);
             let result = solver.solve();
             result
-                .save_json(format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+2_{id}.json").into())
+                .save_json(
+                    format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+2_{id}.json").into(),
+                )
                 .into_diagnostic()?;
             Ok(())
         },
@@ -290,9 +302,14 @@ pub(crate) fn parallel_tempering_tabu() -> Result<()> {
 
             let (collector, sender) = CollectorBuilder::<SolverEvent>::new()
                 .with_handler(mcm_finder_lib::logger::ParTempHandler::with_paths(
-                    format!("./{FOLDER}/log_e_{curve_name}_{per_shuffle}_+1_t_2048_{id}.csv").into(),
-                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_2048_{id}.csv").into(),
-                    format!("./{FOLDER}/mcm_id_{curve_name}_{per_shuffle}_+1_t_2048_{id}.csv").into(),
+                    format!("./{FOLDER}/log_e_{curve_name}_{per_shuffle}_+1_t_2048_{id}.csv")
+                        .into(),
+                    format!(
+                        "./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_2048_{id}.csv"
+                    )
+                    .into(),
+                    format!("./{FOLDER}/mcm_id_{curve_name}_{per_shuffle}_+1_t_2048_{id}.csv")
+                        .into(),
                 ))
                 .build();
             std::thread::spawn(|| collector.run());
@@ -310,7 +327,10 @@ pub(crate) fn parallel_tempering_tabu() -> Result<()> {
                 .set_arbitrary_swaps(false);
             let result = solver.solve();
             result
-                .save_json(format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_2048_{id}.json").into())
+                .save_json(
+                    format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_2048_{id}.json")
+                        .into(),
+                )
                 .into_diagnostic()?;
             Ok(())
         },
@@ -346,7 +366,8 @@ pub(crate) fn parallel_tempering_hotter() -> Result<()> {
             let (collector, sender) = CollectorBuilder::<SolverEvent>::new()
                 .with_handler(mcm_finder_lib::logger::ParTempHandler::with_paths(
                     format!("./{FOLDER}/log_e_{curve_name}_{per_shuffle}_+1_t_10_{id}.csv").into(),
-                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_10_{id}.csv").into(),
+                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_10_{id}.csv")
+                        .into(),
                     format!("./{FOLDER}/mcm_id_{curve_name}_{per_shuffle}_+1_t_10_{id}.csv").into(),
                 ))
                 .build();
@@ -364,7 +385,10 @@ pub(crate) fn parallel_tempering_hotter() -> Result<()> {
                 .set_arbitrary_swaps(false);
             let result = solver.solve();
             result
-                .save_json(format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_10_{id}.json").into())
+                .save_json(
+                    format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_10_{id}.json")
+                        .into(),
+                )
                 .into_diagnostic()?;
             Ok(())
         },
@@ -400,7 +424,8 @@ pub(crate) fn parallel_tempering_less_pools() -> Result<()> {
             let (collector, sender) = CollectorBuilder::<SolverEvent>::new()
                 .with_handler(mcm_finder_lib::logger::ParTempHandler::with_paths(
                     format!("./{FOLDER}/log_e_{curve_name}_{per_shuffle}_+1_t_6_{id}.csv").into(),
-                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_6_{id}.csv").into(),
+                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_6_{id}.csv")
+                        .into(),
                     format!("./{FOLDER}/mcm_id_{curve_name}_{per_shuffle}_+1_t_6_{id}.csv").into(),
                 ))
                 .build();
@@ -419,7 +444,9 @@ pub(crate) fn parallel_tempering_less_pools() -> Result<()> {
                 .set_arbitrary_swaps(false);
             let result = solver.solve();
             result
-                .save_json(format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_6_{id}.json").into())
+                .save_json(
+                    format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_6_{id}.json").into(),
+                )
                 .into_diagnostic()?;
             Ok(())
         },
@@ -455,7 +482,8 @@ pub(crate) fn parallel_tempering_random_swaps() -> Result<()> {
             let (collector, sender) = CollectorBuilder::<SolverEvent>::new()
                 .with_handler(mcm_finder_lib::logger::ParTempHandler::with_paths(
                     format!("./{FOLDER}/log_e_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv").into(),
-                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv").into(),
+                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv")
+                        .into(),
                     format!("./{FOLDER}/mcm_id_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv").into(),
                 ))
                 .build();
@@ -473,7 +501,9 @@ pub(crate) fn parallel_tempering_random_swaps() -> Result<()> {
                 .set_arbitrary_swaps(true);
             let result = solver.solve();
             result
-                .save_json(format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_1_{id}.json").into())
+                .save_json(
+                    format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_1_{id}.json").into(),
+                )
                 .into_diagnostic()?;
             Ok(())
         },
@@ -509,7 +539,8 @@ pub(crate) fn parallel_tempering_hotter_peak() -> Result<()> {
             let (collector, sender) = CollectorBuilder::<SolverEvent>::new()
                 .with_handler(mcm_finder_lib::logger::ParTempHandler::with_paths(
                     format!("./{FOLDER}/log_e_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv").into(),
-                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv").into(),
+                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv")
+                        .into(),
                     format!("./{FOLDER}/mcm_id_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv").into(),
                 ))
                 .build();
@@ -527,7 +558,9 @@ pub(crate) fn parallel_tempering_hotter_peak() -> Result<()> {
                 .set_arbitrary_swaps(true);
             let result = solver.solve();
             result
-                .save_json(format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_1_{id}.json").into())
+                .save_json(
+                    format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_1_{id}.json").into(),
+                )
                 .into_diagnostic()?;
             Ok(())
         },
@@ -563,7 +596,8 @@ pub(crate) fn parallel_tempering_colder_peak() -> Result<()> {
             let (collector, sender) = CollectorBuilder::<SolverEvent>::new()
                 .with_handler(mcm_finder_lib::logger::ParTempHandler::with_paths(
                     format!("./{FOLDER}/log_e_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv").into(),
-                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv").into(),
+                    format!("./{FOLDER}/swap_history_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv")
+                        .into(),
                     format!("./{FOLDER}/mcm_id_{curve_name}_{per_shuffle}_+1_t_1_{id}.csv").into(),
                 ))
                 .build();
@@ -581,7 +615,9 @@ pub(crate) fn parallel_tempering_colder_peak() -> Result<()> {
                 .set_arbitrary_swaps(true);
             let result = solver.solve();
             result
-                .save_json(format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_1_{id}.json").into())
+                .save_json(
+                    format!("./{FOLDER}/result_{curve_name}_{per_shuffle}_+1_t_1_{id}.json").into(),
+                )
                 .into_diagnostic()?;
             Ok(())
         },

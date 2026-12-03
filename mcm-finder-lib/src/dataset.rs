@@ -1,7 +1,7 @@
 //! This module contains the different kinds of datasets and relevant traits in
 //! this library.
 
-use std::{hash::RandomState, path::Path};
+use std::path::Path;
 
 use fixedbitset::FixedBitSet;
 use itertools::Itertools;

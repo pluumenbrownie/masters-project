@@ -6,7 +6,7 @@ use mcm_finder_lib::{
     logger::get_collector,
     solvers::{
         ConstructiveStrategy, GreedySolver,
-        InitialSolver::{Construct, ConstructBeam, Merge, MergeBeam, None},
+        InitialSolver,
         Refinements, Solver,
     },
 };
@@ -26,7 +26,7 @@ fn main() -> Result<()> {
 
     let solver = GreedySolver::from_file(filepath)?
         .set_sender(tx)
-        .set_initial_solver(Merge)
+        .set_initial_solver(InitialSolver::Merge)
         // .set_refinement_sequence(vec![Refinements::LocalBeam { beam_size: 5 }])
         .set_refinement_sequence(vec![
             // Refinements::ChooseN {

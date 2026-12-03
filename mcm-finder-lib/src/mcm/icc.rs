@@ -1,6 +1,6 @@
 use std::{
     fmt::Display,
-    ops::{BitAnd, BitAndAssign, BitOrAssign, Deref, DerefMut, Div},
+    ops::{BitAnd, BitAndAssign, BitOrAssign, Deref, DerefMut},
     sync::OnceLock,
 };
 

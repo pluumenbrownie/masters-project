@@ -6,7 +6,7 @@ use rand::RngExt;
 use serde::Serialize;
 
 use crate::{
-    dataset::{Dataset, simple::VecDataset},
+    dataset::Dataset,
     logger::{SolverEvent, SolverEventSender},
     mcm::{MCMData, MinimallyComplexModel, MutationEvent},
     mcm_error::MCMError,
@@ -24,7 +24,9 @@ pub enum AnnealingStarter {
     Single,
     #[default]
     Trivial,
-    External { mcm: MinimallyComplexModel },
+    External {
+        mcm: MinimallyComplexModel,
+    },
 }
 
 pub struct SimulatedAnnealingSolver<T> {

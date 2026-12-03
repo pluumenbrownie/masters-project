@@ -5,7 +5,6 @@ use dashmap::DashMap;
 use fixedbitset::FixedBitSet;
 use miette::NamedSource;
 use rand::{
-    RngExt, SeedableRng,
     distr::Distribution,
     seq::{IndexedRandom, IteratorRandom},
 };
@@ -18,7 +17,6 @@ use std::{
     fmt::Display,
     fs::File,
     io::{BufReader, Read},
-    mem,
     num::{NonZeroU32, NonZeroUsize},
     ops::Deref,
     path::Path,
