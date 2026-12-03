@@ -22,7 +22,7 @@ use crate::{
     mcm::{MinimallyComplexModel, icc::IndependentCompleteComponent},
     mcm_error::MCMError,
     solvers::{
-        ConstructiveStrategy, get_log_e_cache,
+        get_log_e_cache,
         solvers_base::{Solver, SolverReport},
     },
 };
@@ -78,6 +78,25 @@ pub enum Refinements {
     ChooseN { n: usize, max_fails: usize },
     Exhaustive,
     Tabu { steps: usize, size: usize },
+}
+
+#[derive(Clone)]
+pub enum ConstructiveStrategy {
+    /// Start with variable 0, then place variables incrementally.
+    FrontToBack,
+    /// Start with last variable, then place variables decrementally.
+    BackToFront,
+    /// Place variables in random order.
+    RandomOrder,
+    /// Greedily find the best variable to place in each step.
+    GreedyOrder,
+    VarianceFirst,
+    VarianceLast,
+    /// Iteratively constructs MCM in a random order, while building a tabu list
+    /// for good and bad variable combinations.
+    Tabu {
+        steps: usize,
+    },
 }
 
 #[derive(Clone)]
