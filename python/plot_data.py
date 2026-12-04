@@ -1,5 +1,5 @@
 import csv
-from math import ceil, exp, log
+from math import ceil, exp, log, sqrt
 from typing import Annotated
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator, FixedLocator
@@ -473,21 +473,27 @@ def parallel_temps(
     inv_lin = [1/(1/max_temp + (1/min_temp - 1/max_temp) * (i / (pools-1))) for i in range(pools)]
     # inv_lin.reverse()
 
-    r = (max_temp/min_temp)**(1/(pools-1))
-    geo = [min_temp * r**i for i in range(pools)]
-    geo.reverse()
+    # r = (max_temp/min_temp)**(1/(pools-1))
+    # geo = [min_temp * r**i for i in range(pools)]
+    # geo.reverse()
 
     expo = [exp(log(min_temp) + (log(max_temp) - log(min_temp)) * (i / (pools-1))) for i in range(pools)]
     expo.reverse()
 
+    test = [(min_temp + (max_temp - min_temp) * (i / (pools-1))**2) for i in range(pools)]
+    test.reverse()
+
     fig = plt.figure(figsize=(8, 5))
-    plt.bar([x-0.3 for x in range(pools)], lin, width=0.2, label="linear")
-    plt.bar([x-0.1 for x in range(pools)], expo, width=0.2, label="exponential")
-    plt.bar([x+0.1 for x in range(pools)], geo, width=0.2, label="geometric")
-    plt.bar([x+0.3 for x in range(pools)], inv_lin, width=0.2, label="inverse linear")
+    plt.bar([x-0.2 for x in range(pools)], lin, width=0.2, label="linear")
+    plt.bar([x for x in range(pools)], expo, width=0.2, label="exponential")
+    # plt.bar([x+0.1 for x in range(pools)], geo, width=0.2, label="geometric")
+    plt.bar([x+0.2 for x in range(pools)], inv_lin, width=0.2, label="inverse linear")
+    # plt.bar([x+0.5 for x in range(pools)], test, width=0.2, label="test")
 
     plt.xlabel("Pool")
     plt.ylabel("T")
+    plt.ylim(-1, 1000)
+    plt.xticks(range(12))
     plt.title("Parallel Tempering Pool Temperatures")
     plt.legend()
     if save:

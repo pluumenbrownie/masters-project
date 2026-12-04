@@ -1,59 +1,4 @@
 \chapter{Results}\label{results}
-\section{Timing}
-% May want criterion timing info
-The timing tests have been split into three tests: one for the greedy solvers; one for the simulated annealing, adaptive annealing and late acceptance hill climbing; and one for the parallel tempering solver. The timing test for the greedy solvers can be seen in Figure~\ref{greedyTime}. This figure shows the amount of ICCs which have been calculated for constructive algorithms of various beam sizes against their runtime in seconds. There is a strong linear correlation between these two variables. A linear fit through these points gives a slope of \(1.84\cdot 10^{-3} \pm 5.17\cdot 10^{-6}\ s\ \text{ICC}^{-1}\), which is about 543 ICCs per second, and an intercept of \(5.17 \pm 0.032\ \text{ICCs}\). 
-
-The timing test for the serial Metropolis solvers can be seen in Figure~\ref{annealingTime}. Here the correlation between runtime and ICCs calculated appears to contain more noise, but a clear linear relation can still be seen. A linear fit through these points gives a slope of \(3.09\cdot 10^{-3} \pm 5.9\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 323 ICCs per second, and an intercept of \(-2.6 \pm 1.24\ \text{ICCs}\). The Metropolis step based solvers appear to run slower per ICC calculated than the greedy solvers, possibly due to some inefficiency in computing resource usage. The cause of this slowdown or the source of the additional noise in the solver runtime has not been investigated in this thesis.
-
-The timing test for the parallel tempering solvers can be seen in Figure~\ref{parallelTime}. Here the linear correlation may appear less clear, but a linear fit still reveals a linear relation between the runtime and ICCs calculates. The fit gives a slope of \(3.7\cdot 10^{-4} \pm 3.49\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 2703 ICCs per second, and an intercept of \(-53.4 \pm 17.9\ \text{ICCs}\). This solver has a higher throughput of ICCs per second than the other two solvers, but this number does not yet take into account that this solver runs on all of the threads of the computers CPU.\@ 
-
-\begin{figure}[!p]
-  \centering
-  \includegraphics[width=\textwidth]{./Figures/Greedy_time_dependence.pdf}
-  \caption{The amount of ICCs which have been calculated for constructive algorithms of various beam sizes against their runtime in seconds. There is a strong linear correlation between the two variables. A linear fit through these points gives a slope of \(1.84\cdot 10^{-3} \pm 5.17\cdot 10^{-6}\ s\ \text{ICC}^{-1}\), which is about 543 ICCs per second, and an intercept of \(5.17 \pm 0.032\ \text{ICCs}\). }\label{greedyTime}
-\end{figure}
-\begin{figure}[!p]
-  \centering
-  \includegraphics[width=\textwidth]{./Figures/Annealing_time_dependence.pdf}
-  \caption{The amount of ICCs which have been calculated by different runs of a simulated annealing algorithm against their runtime in seconds. Here the correlation between runtime and ICCs calculated appears to contain more noise, but a clear linear relation can still be seen. A linear fit through these points gives a slope of \(3.09\cdot 10^{-3} \pm 5.9\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 323 ICCs per second, and an intercept of \(-2.6 \pm 1.24\ \text{ICCs}\).}\label{annealingTime}
-\end{figure}
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=\textwidth]{./Figures/Parallel tempering_time_dependence.pdf}
-  \caption{The amount of ICCs which have been calculated by different runs of a parallel tempering algorithm against their runtime in seconds. Here the linear correlation may appear less clear, but a linear fit still reveals a linear relation between the runtime and ICCs calculates. The fit gives a slope of \(3.7\cdot 10^{-4} \pm 3.49\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 2703 ICCs per second, and an intercept of \(-53.4 \pm 17.9\ \text{ICCs}\).}\label{parallelTime}
-\end{figure}
-
-A summary of these results can be found in Table~\ref{timingSummary}. Of the three solvers measured here, the parallel tempering manages to process the most ICCs per second, as this algorithm processes 4.98 times more ICCs per second than the greedy algorithm and 8.37 times more than the annealing algorithm. This does not take into account that this algorithm is inherently multithreaded, however. This test was run on an AMD r5 7600, which has 6 cores and 12 threads. The parallel tempering algorithm therefore should have a six to twelve times higher throughput than an equivalent serial algorithm. When the throughput of this algorithm is compensated for the amount of cores, the algorithm performs between the greedy and annealing algorithms. 
-
-\begin{table}[b!]
-    \centering
-    \caption{A summary of the timing tests. The parallel tempering algorithm is included both unedited and with compensation for the six CPU cores it was measured on.}
-    \begin{tabular}{rccc}
-    \toprule
-        Solver & seconds per ICC & ICC per second & Relative speed \\
-    \midrule
-        Greedy & \(1.84\cdot 10^{-3} \pm 5.17\cdot 10^{-6}\) & 543 & 1.0x\\
-        Simulated annealing & \(3.09\cdot 10^{-3} \pm 5.9\cdot 10^{-5}\) & 323 & 0.59x\\
-        Parallel tempering & \(3.7\cdot 10^{-4} \pm 3.49\cdot 10^{-5}\) & 2703 & 4.98x\\
-        % I cheated on the error here.
-        PT core compensated & \(2.22\cdot 10^{-3} \pm 2.09\cdot 10^{-4}\) & 450 & 0.83x\\
-    \bottomrule
-    \end{tabular}\label{timingSummary}
-\end{table}
-
-\begin{figure}
-  \centering
-  \includegraphics[width=\textwidth]{./Figures/Greedy_196_variables_time_dependence.pdf}
-  \caption{The amount of ICCs which have been calculated by different runs of a simulated annealing algorithm against their runtime in seconds for a system of 196 variables. A linear fit through these points gives a slope of \(1.92\cdot 10^{-3} \pm 3.4\cdot 10^{-6}\ s\ \text{ICC}^{-1}\), which is about 521 ICCs per second, and an intercept of \(-2.01 \pm 0.054\ \text{ICCs}\).}\label{greedy196}
-\end{figure}
-\begin{figure}
-  \centering
-  \includegraphics[width=\textwidth]{./Figures/Greedy_484_variables_time_dependence.pdf}
-  \caption{The amount of ICCs which have been calculated by different runs of a parallel tempering algorithm against their runtime in seconds for a system of 484 variables. The fit gives a slope of \(2.39\cdot 10^{-4} \pm 1.7\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 418 ICCs per second, and an intercept of \(-5.9 \pm 0.41\ \text{ICCs}\).}\label{greedy484}
-\end{figure}
-
-\section{Larger Systems}
-Figure~\ref{greedy196} shows the timing results from the fourteen by fourteen size MNIST dataset, with a total size of 196 variables, and Figure~\ref{greedy484} shows the results from the 22 by 22 size MNIST dataset, which has a total of 484 variables. It can be seen that the linear relation between the total runtime of the algorithm and the amount of ICCs calculated in the process still holds. A linear fit through the points of the 196 variable dataset gives a slope of \(1.92\cdot 10^{-3} \pm 3.4\cdot 10^{-6}\ s\ \text{ICC}^{-1}\), which is about 521 ICCs per second, and an intercept of \(-2.01 \pm 0.054\ \text{ICCs}\). For the 484 variable dataset, the fit gives a slope of \(2.39\cdot 10^{-4} \pm 1.7\cdot 10^{-5}\ s\ \text{ICC}^{-1}\), which is about 418 ICCs per second, and an intercept of \(-5.9 \pm 0.41\ \text{ICCs}\).
 
 \section{Greedy Algorithms}
 
@@ -156,24 +101,24 @@ Figure~\ref{lahc} shows the results from the late acceptance hill climbing algor
   \caption{The history list size of each late acceptance hill climbing run plotted against the amount of ICCs that run calculated the \loge{} of. The best fit line through the median points has a slope of \(2805 \pm 45\) and an intercept of \(51200 \pm 2100\).}\label{lahcLinFit}
 \end{figure}
 
-\section{Parallel Tempering}
-The results from the parallel tempering algorithm are shown in Figure~\ref{parTemp}. The pool temperature curve is indicated by the shape of the points. The color of each point indicates how may Metropolis steps are performed between each swap attempt, where a run with double the amount of steps has half the amount of swap attempts to keep the total step count constant. The runs with the same amount of total steps are grouped in black dashed rectangles. Runs with a higher total amount of Metropolis steps achieve better results on average for a higher computational cost. This algorithm also shows the same effect of \loge{} narrowing and ICCs calculated broadening as was seen before in the annealing and hill climbing algorithms. 
-
-The most obvious thing which this data shows, however, is that the different temperature curves each give the same range of end results while differing significantly in the amount of ICCs that they calculate. The runtimes of the geometric and exponential curves are largely the same, while that of the linear curve is longer and the inverse linear curve somewhat shorter. It can also be seen that the amount of swaps in a run does not appear to have an effect on its final result. These observations may point towards our current implementation of the parallel tempering algorithm not working properly, as it is expected that a functional parallel tempering method would show some change in result based on the temperature curve used. 
-
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{./Figures/Parallel_tempering.pdf}
   \caption{Results from the parallel tempering algorithm. The pool temperature curve is indicated by the shape of the points. The color of each point indicates how may Metropolis steps are performed between each swap attempt. A run with double the amount of steps has half the amount of swap attempts to keep the amount of steps constant. The runs with the same amount of total steps are grouped with the black dashed rectangles.}\label{parTemp}
 \end{figure}
 
-Figure~\ref{parTempTrace} shows in which temperature pool each of the twelve potential solutions ends up after each shuffle attempt, for the best solution found via parallel tempering. The solution which became the best solution in the end is solution 7, and the figure shows that this solution candidate dropped down into the lowest temperature pool on the 64th swap and then stays there for the rest of the run. The solver barely used the other pools. If this phenomena occurs in every parallel tempering run, running the other pools would be pointless. This has been investigated in Figure~\ref{parStag}. This figure shows the stagnation fractions of each run, which is the fraction of the total run that the potential solution which ended the run in the lowest temperature pool stayed in that pool consecutively. This means that if a solution landed in the lowest pool halfway through the run, the stagnation fraction would be 0.5. In Figure~\ref{parStag}, the fractions of each temperature curve step count combination are sorted and plotted. 
+\section{Parallel Tempering}
+The results from the parallel tempering algorithm are shown in Figure~\ref{parTemp}. The pool temperature curve is indicated by the shape of the points. The color of each point indicates how may Metropolis steps are performed between each swap attempt, where a run with double the amount of steps has half the amount of swap attempts to keep the total step count constant. The runs with the same amount of total steps are grouped in black dashed rectangles. Runs with a higher total amount of Metropolis steps achieve better results on average for a higher computational cost. This algorithm also shows the same effect of \loge{} narrowing and ICCs calculated broadening as was seen before in the annealing and hill climbing algorithms. 
 
 \begin{figure}[t]
   \centering
   \makebox[\textwidth][c]{\includegraphics[width=1.3\textwidth]{./Figures/Parallel_tempering_best_pools.pdf}}
   \caption{The pool history of each potential solution in the best found result for parallel tempering. This run had 65,536 steps, with 128 steps between swap attempts. The eventual best solution stayed in the lowest temperature pool for nearly the entire run.}\label{parTempTrace}
 \end{figure}
+
+The most obvious thing which this data shows, however, is that the different temperature curves each give the same range of end results while differing significantly in the amount of ICCs that they calculate. The runtimes of the geometric and exponential curves are largely the same, while that of the linear curve is longer and the inverse linear curve somewhat shorter. It can also be seen that the amount of swaps in a run does not appear to have an effect on its final result. These observations may point towards our current implementation of the parallel tempering algorithm not working properly, as it is expected that a functional parallel tempering method would show some change in result based on the temperature curve used. 
+
+Figure~\ref{parTempTrace} shows in which temperature pool each of the twelve potential solutions ends up after each shuffle attempt, for the best solution found via parallel tempering. The solution which became the best solution in the end is solution 7, and the figure shows that this solution candidate dropped down into the lowest temperature pool on the 64th swap and then stays there for the rest of the run. The solver barely used the other pools. If this phenomena occurs in every parallel tempering run, running the other pools would be pointless. This has been investigated in Figure~\ref{parStag}. This figure shows the stagnation fractions of each run, which is the fraction of the total run that the potential solution which ended the run in the lowest temperature pool stayed in that pool consecutively. This means that if a solution landed in the lowest pool halfway through the run, the stagnation fraction would be 0.5. In Figure~\ref{parStag}, the fractions of each temperature curve step count combination are sorted and plotted. 
 
 This figure shows that the stagnation fraction is somewhat dependent on the total length of the run, as the curves for the longer runs tend to be higher than those corresponding to the shorter curves. Overall, almost twenty percent of all runs have a stagnation fraction of a half or higher. It is unknown to us if this is a reasonable amount of runs to exhibit this behavior, but it would seem that this is undesirable, as the parallel tempering algorithm is supposed to rely on the pool swapping behavior to generate solutions faster. If the swaps are irrelevant to the quality of the solutions found, this would obviate the entire swapping mechanism, and it may be better to run multiple of the other discussed algorithms in parallel, rather than one parallel tempering algorithm.
 
@@ -188,17 +133,17 @@ At this point, it may be best to combine all the algorithms so far into a single
 
 There are a few things which become clear with this figure. First, the greedy algorithms can be good for obtaining an answer quickly, but there is some luck involved if a result is needed which performs similarly to those generated by metaheuristics with a longer runtime. It can also be seen that the adaptive annealing algorithm outperforms the normal simulated annealing in longer runs. It would seem that there is some mechanism which limits the effectiveness of standard simulated annealing in this problem. % should i guess here?
 
-\begin{figure}[p]
+\begin{figure}[t]
   \centering
   \includegraphics[width=0.9\textwidth]{./Figures/Percentiles_all.pdf}
   \caption{A combination plot of all the results of the algorithms discussed in this paper, with the obtained \loge{} plotted against the amount of ICCs calculated. Only the the medians and 25th/75th percentiles are shown. Not much is visible here because it contains badly performing algorithms and gives an unfair disadvantage to the parallel tempering algorithm because it compares over }\label{combo}
 \end{figure}
-\begin{figure}[p]
+\begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{./Figures/Percentiles_runtime.pdf}
+  \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{./Figures/Percentiles_runtime.pdf}}
   \caption{A combination plot of all the results of the algorithms discussed in this paper, with the obtained \loge{} plotted against the extrapolated runtime. Only the the medians and 25th/75th percentiles are shown.}\label{comboZoomed}
 \end{figure}
-\begin{figure}[p]
+\begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{./Figures/Percentiles_runtime_resampled.pdf}
   \caption{The original version of the parallel tempering algorithm compared to the other stochastic algorithm resampled with a sample size of six. With this compensation, the advantage of the parallel tempering algorithm performs more inline with the other stochastic algorithms. The resampling of the points also appears to narrow the spread of the result distributions.  }\label{comboResamp}

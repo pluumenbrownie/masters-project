@@ -28,6 +28,7 @@ from plot_data import (
 
 plt.rcParams["figure.constrained_layout.use"] = True
 FIGSIZE = (8, 5)
+FIGSIZE_LARGER = (10, 10)
 plt.rcParams["figure.figsize"] = FIGSIZE
 
 EXPORT_FORMAT = "pdf"
@@ -549,7 +550,7 @@ def lahc_hist_size(save: bool = False) -> None:
     plt.plot(x_range, list(map(fitline, x_range)), "k--", label="linear fit")
 
     plt.legend()
-    plt.xlabel("hist size")
+    plt.xlabel("history queue size")
     plt.ylabel("ICCs calculated")
     plt.title("History size runtime dependence")
     if save:
@@ -1093,7 +1094,7 @@ def adaptive(save: bool = False) -> None:
     colors.plot_legend()
     shapes.plot_legend()
 
-    # fit_inverse_linear(medians, median_iccs)
+    fit_inverse_linear(medians, median_iccs)
 
     plt.legend()
     plt.xlabel("ICCs calculated")
@@ -1200,7 +1201,7 @@ def draw_group_boxes(
 def parallel_tempering(save: bool = False) -> None:
     folders = [
         "./results/parallel_tempering",
-        "./results/parallel_tempering_boost_variable",
+        # "./results/parallel_tempering_boost_variable",
         # "./results/parallel_tempering_hotter_peak",
         # "./results/parallel_tempering_colder_peak",
         # "./results/parallel_tempering_random_swaps"
@@ -1257,9 +1258,9 @@ def parallel_tempering(save: bool = False) -> None:
     )
 
     shapes = MapToShape(
-        ["e", "g", "i", "l"],
-        ["o", "s", "^", "*"],
-        ["exponential", "geometric", "inverse linear", "linear"],
+        ["e", "i", "l"],
+        ["o", "^", "*"],
+        ["exponential", "inverse linear", "linear"],
     )
 
     boxes: dict[str, tuple[list[float], list[float]]] = {}
@@ -1437,9 +1438,9 @@ def parallel_stagnation(save: bool = False) -> None:
     colorizer = mpl.colorizer.Colorizer(norm=norm, cmap="gist_rainbow")  # type: ignore
 
     shapes = MapToShape(
-        ["e", "g", "i", "l"],
-        ["o", "s", "^", "*"],
-        ["exponential", "geometric", "inverse linear", "linear"],
+        ["e", "i", "l"],
+        ["o", "^", "*"],
+        ["exponential", "inverse linear", "linear"],
     )
     fig = plt.figure()
     total, above_half = 0, 0
@@ -1633,8 +1634,11 @@ def plot_percentiles_all_datasets(
     suffix: str = "",
     runtime: bool = False,
     resample: bool = False,
+    larger: bool = False
 ) -> None:
     base = "./results"
+    if larger:
+        plt.figure(figsize=FIGSIZE_LARGER)
 
     # greedy keeps its own colors (tab10[0:3]) and shapes, as in the greedy plot
     greedy_colors = MapToColor(
@@ -1762,7 +1766,7 @@ def percentiles_all_zoomed(save: bool = False) -> None:
 
 @app.command()
 def percentiles_runtime(
-    save: bool = False, zoomed: bool = False, resample: bool = False
+    save: bool = False, zoomed: bool = False, resample: bool = False, larger: bool = False
 ) -> None:
     plot_percentiles_all_datasets(
         save,
@@ -1770,6 +1774,7 @@ def percentiles_runtime(
         suffix="_zoomed" if zoomed else "",
         runtime=True,
         resample=resample,
+        larger=larger
     )
 
 
