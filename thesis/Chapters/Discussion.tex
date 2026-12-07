@@ -1,40 +1,12 @@
-\chapter{Discussion}\label{Discussion}
-% Overall, this thesis was somewhat successful. 
+\chapter{Discussion and Conclusion}\label{Discussion}\lhead{\emph{Discussion and Conclusion}}
 
+\section{Computation of the ICCs}
+For this thesis, we set out to expand the space of MCM finding algorithms by creating a library which could process datasets with more than 128 variables and used new and existing MCM searching methods. We have shown that the bottleneck for performance in MCM searching algorithms is the time it takes to calculate the \loge{} of an ICC.\@ While this works, the implementation does suffer from some design choices which were made for reasons of development flexibility rather than performance. The biggest of these choices was to use a heap allocated bitvector, rather than one allocated inline. This choice means that the program needs to read and write to the heap for each unique datapoint in the dataset. This has the downside of requiring a lot of random reads and writes into memory, which is inefficient on modern CPUs. It also has the downside of additional memory overhead, as each dynamic heap allocated vector needs to store a pointer to the memory location of the data, the total allocated memory and the current amount of bits in the data, all of which combines to an overhead of 24 bytes per bitvector. This overhead is especially important on smaller datasets, where this additional data can be a significant part of the total memory usage. 
 
-% - larger iccs
-%     - showed bottleneck is icc loge calculation speed
-%     - current implementation is slow
-%     - less heap allocations
-%     - maybe batching works
-%     - look at compression algorithms 
-%     - current implementation is unusable
-% - algorithms
-%     - many algorithms work reasonably well
-%     - no clear winner
-%     - improvement over previous algorithms
-%         - exhaustive 
-%             - not really improvable i dont think
-%         - greedy 
-%             - hierarchical merging extended with beam
-%             - constructive (beam) faster but worse results
-%             - local (beam) can improve merging and constructive
-%             - tabu can find better solutions sometimes but is slow
-%             - algorithms can follow each other up and reuse cache
-%         - simulated annealing
-%             - different temperature shapes tested with no surprising results 
-%             - performance ceiling shown
-%             - adaptive annealing breaks through this ceiling 
-%     - new algorithms 
-%         - late acceptance hill climbing
-%             - works kind of weird
-%         - parallel tempering
-%             - works parallel 
-%             - outperformed by multiple single algorithms 
-%             - many many parameters to tune
-% - future
-%     - better performance
-%     - better usability
-%     - better algorithms 
-%     - principle component analysis
-%     - (non)linear programming
+Any future implementations should ideally program their libraries in such a way that all of this information does not have to be stored. The allocation size and amount of bits in the vector does not change after the vector is constructed, so these values could be stored externally to the objects themselves, for example. The pointer could also be left out % obviated
+if the bitvectors were stack allocated instead of heap allocated, though this would mean that their length needs to be known at runtime. Both of these changed would be possible in Rust, where the bitvector allocation length could be given via the type system rather than during runtime. This would allow for the use of arrays rather then heap allocated vectors.
+
+\section{Algorithms}
+We set out to find algorithms which can either find better MCMs than existing methods, or which can search the solution space more efficiently. On the first count, we think we have succeeded with a few methods. The points from the simulated annealing in Figure~\ref{comboZoomed} can stand in for results from the simulated annealing from \citet{aaronMcm}, and there have been configurations of the greedy algorithm which outperformed most greedy runs. There is a group of constructive algorithms, which achieved a score of around -2396000 when they were followed by a local search with a beam, which consistently outperformed the simulated annealing scores. Additionally, there are two points of constructive search followed by a tabu search which scored a lot higher at -2384347, clearly beating the simulated annealing algorithm. Of course, the results of a greedy algorithm with a specific setting cannot guarantee a good outcome, as this algorithm can be unpredictable. However, it can also be a lot faster in the best case, which is something one might want to consider when obtaining a result quickly is important. 
+
+For the Metropolis algorithms, we showed that the simulated annealing algorithm appeared to hit a plateau around -2400000. We also introduced two algorithms which could break through this plateau, namely the adaptive annealing and the late acceptance hill climbing algorithms. Both of these algorithms make the acceptance criteria more chaotic throughout the run, which appears to lead to better outcomes in long solving runs. In fact, the late acceptance hill climbing algorithm with a history size of 100 found the best solution we have seen, at -2382877. These two algorithms are worth being considered when a good result is needed, with the caveats that these need a long time to run and that they may need to be run many times, given their stochastic nature. 
