@@ -982,6 +982,61 @@ def construct_beam(save: bool = False) -> None:
 
 
 @app.command()
+def construct_order(save: bool = False) -> None:
+    folder = "./results/construct_beam_orders"
+    data: dict[str, dict[str, list[float | int]]] = {}
+
+    for filename in filter(lambda name: name[-4:] == "json", os.listdir(folder)):
+        with open(folder + "/" + filename, "r") as file:
+            content = json.load(file)
+        name = filename[7:-5]
+        data.setdefault(name, {}).setdefault("log_e", []).append(
+            float(content["log_e"])
+        )
+        data.setdefault(name, {}).setdefault("iccs", []).append(
+            int(content["iccs_checked"])
+        )
+
+    sorted_data = [x for x in data.items()]
+    sorted_data = sort_datapoints(sorted_data)
+    cmap = mpl.colormaps["gist_rainbow"]
+    colors = cmap(np.linspace(0, 1, len(sorted_data)))
+    norm = mpl.colors.Normalize(vmin=1, vmax=100)  # type: ignore
+    colorizer = mpl.colorizer.Colorizer(norm=norm, cmap="gist_rainbow")  # type: ignore
+    shapes = MapToShape(
+        ["fb", "bf", "vf", "vl", "gr"],
+        ["o", "^", "s", "d", "*"],
+        ["front to back", "back to front", "variance first", "variance last", "greedy"],
+    )
+
+    best: None | tuple[str, float] = None
+    fig = plt.figure()
+    for (name, points), color in zip(sorted_data, colors):
+        # if "gr" in name:
+        #     continue
+        log_e = np.array(points["log_e"])
+        iccs = np.array(points["iccs"])
+
+        best_log_e = log_e.max()
+        if not best or best_log_e > best[1]:
+            best = (name, best_log_e)
+
+        plt.plot(iccs, log_e, shapes(name), color=color, ms=9, mec="k", lw=2)
+    shapes.plot_legend()
+
+    plt.xlabel("ICCs calculated")
+    plt.ylabel("log(E)")
+    plt.title("Constructive orders")
+    plt.legend()
+    fig.colorbar(mpl.colorizer.ColorizingArtist(colorizer), ax=plt.gca(), label="beam size")  # type: ignore
+    add_runtime_axis("construct_beam")
+    if save:
+        plt.savefig(f"./results/plots/construct_beam_{asctime()}.{EXPORT_FORMAT}")
+    plt.show()
+    print(f"best: {best[0]} with {best[1]}")  # type: ignore
+
+
+@app.command()
 def local_beam(save: bool = False) -> None:
     folder = "./results/local_beam"
     data: dict[str, dict[str, list[float | int]]] = {}

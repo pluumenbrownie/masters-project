@@ -2,11 +2,8 @@ use std::path::Path;
 
 use annolog::CollectorBuilder;
 use mcm_finder_lib::{
-    dataset::VecDataset,
-    logger::SolverEvent,
-    solvers::{
-        AnnealingStarter::Trivial, GreedySolver, HillClimberSolver, InitialSolver, Refinements,
-        Solver,
+    dataset::VecDataset, logger::SolverEvent, solvers::{
+        AnnealingStarter::Trivial, ConstructiveStrategy, GreedySolver, HillClimberSolver, InitialSolver, Refinements, Solver,
     },
 };
 
@@ -35,6 +32,7 @@ enum Commands {
     MergeBeam,
     LocalBeam,
     ConstructBeam,
+    ConstructOrder,
     Annealing,
     AnnealingTiming,
     AnnealingShapes,
@@ -65,6 +63,7 @@ fn main() -> Result<()> {
         Commands::MergeBeam => merge_beam()?,
         Commands::LocalBeam => local_beam()?,
         Commands::ConstructBeam => construct_beam_timing()?,
+        Commands::ConstructOrder => construct_beam_orders()?,
         Commands::Annealing => annealing::annealing_length()?,
         Commands::AnnealingTiming => annealing::annealing_timing()?,
         Commands::AnnealingShapes => annealing::annealing_shapes()?,
@@ -500,6 +499,48 @@ fn construct_beam_timing() -> Result<()> {
             let result = solver.solve();
             result
                 .save_json(format!("./{FOLDER}/result_{name}_{data_name}.json").into())
+                .into_diagnostic()?;
+            Ok(())
+        },
+    )?;
+
+    Ok(())
+}
+
+fn construct_beam_orders() -> Result<()> {
+    let dataset = Path::new("mcm-finder-lib/tests/data/MNIST11.sorted");
+    let orders = [
+        (ConstructiveStrategy::GreedyOrder, "gr"),
+        (ConstructiveStrategy::FrontToBack, "fb"),
+        (ConstructiveStrategy::BackToFront, "bf"),
+        (ConstructiveStrategy::VarianceFirst, "vf"),
+        (ConstructiveStrategy::VarianceLast, "vl"),
+    ];
+    const FOLDER: &str = "results/construct_beam_orders";
+
+    let iterator: Vec<_> = (1..=100)
+        .into_iter()
+        .flat_map(|s| orders.iter().map(move |d| (s, d)))
+        .collect();
+
+    par_tqdm!(iterator.into_par_iter()).try_for_each(
+        |(beam_size, (order, order_name))| -> Result<()> {
+            let (collector, sender) = CollectorBuilder::<SolverEvent>::new()
+                .with_handler(mcm_finder_lib::logger::GreedyHandler::with_paths(
+                    format!("./{FOLDER}/log_e_{order_name}_{beam_size}.csv").into(),
+                ))
+                .build();
+            std::thread::spawn(|| collector.run());
+
+            let solver = GreedySolver::from_file(dataset)?
+                .set_sender(sender)
+                .set_silent(true)
+                .set_initial_solver(InitialSolver::ConstructBeam { beam_size })
+                .set_constructive_strategy(order.clone());
+                
+            let result = solver.solve();
+            result
+                .save_json(format!("./{FOLDER}/result_{order_name}_{beam_size}.json").into())
                 .into_diagnostic()?;
             Ok(())
         },
