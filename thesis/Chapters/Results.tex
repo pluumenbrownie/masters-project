@@ -104,11 +104,11 @@ Figure~\ref{lahc} shows the results from the late acceptance hill climbing algor
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{./Figures/Parallel_tempering.pdf}
-  \caption{Results from the parallel tempering algorithm. The pool temperature curve is indicated by the shape of the points. The color of each point indicates how may Metropolis steps are performed between each swap attempt. A run with double the amount of steps has half the amount of swap attempts to keep the amount of steps constant. The runs with the same amount of total steps are grouped with the black dashed rectangles.}\label{parTemp}
+  \caption{Results from the parallel tempering algorithm. The pool temperature curve is indicated by the shape of the points. The color of each point indicates how may Metropolis steps are attempted between each swap attempt. A run with double the amount of steps has half the amount of swap attempts to keep the amount of steps constant. The runs with the same amount of total steps are grouped with the black dashed rectangles.}\label{parTemp}
 \end{figure}
 
 \section{Parallel Tempering}
-The results from the parallel tempering algorithm are shown in Figure~\ref{parTemp}. The pool temperature curve is indicated by the shape of the points. The color of each point indicates how may Metropolis steps are performed between each swap attempt, where a run with double the amount of steps has half the amount of swap attempts to keep the total step count constant. The runs with the same amount of total steps are grouped in black dashed rectangles. Runs with a higher total amount of Metropolis steps achieve better results on average for a higher computational cost. This algorithm also shows the same effect of \loge{} narrowing and ICCs calculated broadening as was seen before in the annealing and hill climbing algorithms. 
+The results from the parallel tempering algorithm are shown in Figure~\ref{parTemp}. The pool temperature curve is indicated by the shape of the points. The color of each point indicates how may Metropolis steps are attempted between each swap attempt, where a run with double the amount of steps has half the amount of swap attempts to keep the total step count constant. The runs with the same amount of total steps are grouped in black dashed rectangles. Runs with a higher total amount of Metropolis steps achieve better results on average for a higher computational cost. This algorithm also shows the same effect of \loge{} narrowing and ICCs calculated broadening as was seen before in the annealing and hill climbing algorithms. 
 
 \begin{figure}[t]
   \centering
