@@ -9,3 +9,4 @@ flamegraph.svg
 reports/
 .aider*
 *.db*
+settings.json
