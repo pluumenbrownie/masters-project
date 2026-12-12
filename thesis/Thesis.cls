@@ -183,7 +183,7 @@ pdfstartview={FitV},unicode,breaklinks=true]{hyperref}
 %  defined as \examname above so you cite it as \examname
 %----------------------------------------------------------------------------------------
 
-\thesistitle{Expansion of MCM finding algorithms} % Your thesis title - this is used in the title and abstract
+\thesistitle{Minimal effort MCMs: developing new algorithms to find Minimally Complex Models} % Your thesis title - this is used in the title and abstract
 %-------------------------------------------------
 \supervisor{dr. Clelia de Mulatier} % You supervisor's name - this is used in the title page
 %-------------------------------------------------
