@@ -1551,8 +1551,11 @@ def parallel_stagnation(save: bool = False) -> None:
     shapes.plot_legend()
     colors.plot_legend()
     plt.legend()
+    plt.xlabel("run percentile")
     plt.ylabel("stagnation fraction")
     plt.title("Stagnation fractions in order")
+    plt.xlim((-0.01, 1.01))
+    plt.ylim((-0.02, 1.02))
     if save:
         plt.savefig(
             f"./results/plots/parallel_stagnation_lines_{asctime()}.{EXPORT_FORMAT}"
@@ -1587,14 +1590,15 @@ def strip_swaps(f: str):
 
 
 # dataset folder -> (filename-to-group-name function, folder used for the runtime fit)
-PERCENTILE_DATASETS: dict[str, tuple[Any, str]] = {
-    "greedy": (lambda f: f[15:-5], "construct_beam"),
-    "adaptive_annealing": (lambda f: f[7:-14], "simulated_annealing"),
-    "parallel_tempering": (strip_swaps, "parallel_tempering_timing"),
-    "simulated_annealing_shapes": (lambda f: f[7:-14], "simulated_annealing"),
+PERCENTILE_DATASETS: dict[str, tuple[Any, str, str]] = {
+    "greedy": (lambda f: f[15:-5], "construct_beam", "Greedy Algorithms"),
+    "adaptive_annealing": (lambda f: f[7:-14], "simulated_annealing", "Adaptive Annealing"),
+    "parallel_tempering": (strip_swaps, "parallel_tempering_timing", "Parallel Tempering"),
+    "simulated_annealing_shapes": (lambda f: f[7:-14], "simulated_annealing", "Simulated Annealing"),
     "lahc_hist_size": (
         lambda f: str(int(find_floats(f)[1])) + ("_a" if "_a_" in f else ""),
         "simulated_annealing",
+        "Late Acceptance Hill Climbing"
     ),
 }
 
@@ -1716,7 +1720,7 @@ def plot_percentiles_all_datasets(
 
     fits: dict[str, Any] = {}
     greedy_plotted = False
-    for dataset, (namer, time_folder) in PERCENTILE_DATASETS.items():
+    for dataset, (namer, time_folder, display_name) in PERCENTILE_DATASETS.items():
         is_greedy = dataset == "greedy"
         folder = f"{base}/{dataset}"
         if not os.path.isdir(folder):
@@ -1744,7 +1748,7 @@ def plot_percentiles_all_datasets(
             else:
                 point_color = dataset_colors[dataset]
                 point_shape = "o"
-                label = dataset if i == 0 else None
+                label = display_name if i == 0 else None
 
             if runtime:
                 x_p = np.sort(fit.slope * iccs_p + fit.intercept)
@@ -1785,7 +1789,7 @@ def plot_percentiles_all_datasets(
         greedy_colors.plot_legend()
         greedy_shapes.plot_legend()
 
-    plt.legend(fontsize="small")
+    plt.legend()
     plt.xlabel("extrapolated runtime (s)" if runtime else "ICCs calculated")
     plt.ylabel("log(E)")
     if not runtime:
