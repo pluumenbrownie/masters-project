@@ -74,7 +74,7 @@
     \textsc{\Large Masters Thesis}\\[0.5cm] % Thesis type
 
     \HRule \\[0.4cm] % Horizontal line
-    {\huge \bfseries \ttitle}\\[0.4cm] % Thesis title
+    {\huge \bfseries \ttitle}\\[0.0cm] % Thesis title
     \HRule \\[1.5cm] % Horizontal line
 
     \begin{minipage}{0.4\textwidth}
@@ -163,7 +163,7 @@
 
 \abstract{\addtocontents{toc}{\vspace{1em}} % Add a gap in the Contents, for aesthetics
 
-  Minimally Complex Models are a recently developed method for community detection and finding higher order interactions in binary datasets. In an MCM, the variables in a dataset are partitioned into independent groups, within which the all interactions of variables of any order exist. The best MCM for a dataset is the one that has the highest Bayesian evidence, which is a readily computable value. We show that the limiting factor in calculating the evidence for an MCM is the amount of unique groupings of variables that are considered. We have also developed several new algorithms which can search the solution space of possible MCMs to find good MCMs for a given dataset: new greedy algorithms, with ways to combine multiple greedy algorithms to improve results; simulated annealing with custom temperature curves and an adaptive version which reheats to leave local maxima; a technique called late acceptance hill climbing which makes normal hill climbing more chaotic; and parallel tempering, though our implementation appears to underperform compared to the other algorithms when we compensate for parallel temperings multithreaded nature. We found that greedy algorithms are good for finding decent results quickly, while running a high amount of adaptive annealing or late acceptance hill climbing runs can find the best MCMs, at the cost of a high computational cost.
+  Minimally Complex Models are a recently developed method for community detection and finding higher order interactions in binary datasets. In an MCM, the variables in a dataset are partitioned into independent groups, within which the all interactions of variables of any order exist. The best MCM for a dataset is the one that has the highest Bayesian evidence, which is a readily computable value. We show that the limiting factor in calculating the evidence for an MCM is the amount of unique groupings of variables that are considered. We have also developed several new algorithms which can search the solution space of possible MCMs to find good MCMs for a given dataset: new greedy algorithms, with ways to combine multiple greedy algorithms to improve results; simulated annealing with custom temperature curves and an adaptive version which reheats to leave local maxima; a technique called late acceptance hill climbing which makes normal hill climbing more chaotic; and parallel tempering, though our implementation appears to underperform compared to the other algorithms when we compensate for parallel tempering's multithreaded nature. We found that greedy algorithms are good for finding decent results quickly, while running a high amount of adaptive annealing or late acceptance hill climbing runs can find the best MCMs, at the cost of a high computational cost.
 
   % Length 200-400 words.
 }
@@ -178,7 +178,7 @@
 
 \acknowledgements{\addtocontents{toc}{\vspace{1em}} % Add a gap in the Contents, for aesthetics
 
-  Thank the people that have helped, supervisors family etc.
+  I would like to thank dr. Cl\'elia de Mulatier for supervising me throughout the entire project; Tom Becker for giving me the formula for the simoid temperature curve; dr. Alberto Pérez de Alba Ortíz for meeting with me and dr. De Mulatier a few times; and finally my parents, for their support and patience.
 
 }
 \clearpage % Start a new page

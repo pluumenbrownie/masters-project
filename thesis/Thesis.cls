@@ -185,7 +185,7 @@ pdfstartview={FitV},unicode,breaklinks=true]{hyperref}
 
 \thesistitle{Minimal effort MCMs: developing new algorithms to find Minimally Complex Models} % Your thesis title - this is used in the title and abstract
 %-------------------------------------------------
-\supervisor{dr. Clelia de Mulatier} % You supervisor's name - this is used in the title page
+\supervisor{dr. Cl\'elia de Mulatier} % You supervisor's name - this is used in the title page
 %-------------------------------------------------
 \examiner{dr. Alberto Pérez de Alba Ortíz} % Your examiner's name - this is not currently used anywhere in the template, cite it with \examname if you want it
 %-------------------------------------------------

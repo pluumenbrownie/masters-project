@@ -33,6 +33,53 @@
                }
 }
 
+@article{complexity,
+  author         = {Beretta, Alberto and Battistin, Claudia and De Mulatier, Clélia and Mastromatteo, Iacopo and Marsili, Matteo},
+  title          = {The Stochastic Complexity of Spin Models: Are Pairwise Models Really Simple?},
+  journal        = {Entropy},
+  volume         = {20},
+  year           = {2018},
+  number         = {10},
+  article-number = {739},
+  url            = {https://www.mdpi.com/1099-4300/20/10/739},
+  pubmedid       = {33265828},
+  issn           = {1099-4300},
+  abstract       = {Models can be simple for different reasons: because they yield a simple and computationally efficient interpretation of a generic dataset (e.g., in terms of pairwise dependencies)—as in statistical learning—or because they capture the laws of a specific phenomenon—as e.g., in physics—leading to non-trivial falsifiable predictions. In information theory, the simplicity of a model is quantified by the stochastic complexity, which measures the number of bits needed to encode its parameters. In order to understand how simple models look like, we study the stochastic complexity of spin models with interactions of arbitrary order. We show that bijections within the space of possible interactions preserve the stochastic complexity, which allows to partition the space of all models into equivalence classes. We thus found that the simplicity of a model is not determined by the order of the interactions, but rather by their mutual arrangements. Models where statistical dependencies are localized on non-overlapping groups of few variables are simple, affording predictions on independencies that are easy to falsify. On the contrary, fully connected pairwise models, which are often used in statistical learning, appear to be highly complex, because of their extended set of interactions, and they are hard to falsify.},
+  doi            = {10.3390/e20100739}
+}
+
+@misc{potts,
+  title         = {Modeling Discrete Data with High-Order Vector Potts Models},
+  author        = {Aaron De Clercq and Merijn Moody and Clélia de Mulatier},
+  year          = {2026},
+  eprint        = {2606.03429},
+  archiveprefix = {arXiv},
+  primaryclass  = {stat.ME},
+  url           = {https://arxiv.org/abs/2606.03429}
+}
+
+@unpublished{communityDetection,
+  author = {C. Orieltale Caputo and E. Agrimi, S. Kamphof and J.H. Lestang, E. Piasini and C. de Mulatier},
+  note   = {Currently not public},
+  title  = {High-order community detection and multi-scale analysis in high-dimensional data with Minimally Complex Models},
+  year   = {2026}
+}
+
+@article{wildMCMpaper,
+  doi       = {10.1371/journal.pone.0322347},
+  author    = {Jangjoo, Fariba},
+  journal   = {PLOS ONE},
+  publisher = {Public Library of Science},
+  title     = {Temporal resolution shapes inferred higher-order interactions and information representation in neural population activity: A data-driven approach using minimally complex models},
+  year      = {2026},
+  month     = {10},
+  volume    = {21},
+  url       = {https://doi.org/10.1371/journal.pone.0322347},
+  pages     = {1-27},
+  abstract  = {Studying limited datasets derived from complex interacting systems, such as neural population activity, represents an important and challenging task. The level of detail in recorded activities is highly influenced by the temporal resolution at which the activities are studied. However, does more detail always lead to a correct assessment of the system? This study examines how temporal resolution influences the inference of higher-order statistical dependencies and information representation in population-level neuronal activity. Using a minimally biased data-driven statistical inference framework, minimally complex models, we studied grid cell populations in the medial entorhinal cortex across a broad range of temporal resolutions. Results based on 23 grid cell recordings including different animals and behavioral states show that at an intermediate temporal resolution (𝒪(102) ms), the inferred model captures significant higher order dependencies alongside efficient information representations, whereas the finest and the coarsest temporal resolutions lead to poor information representation. The informative temporal resolution can be identified by two criteria: the bin size at which the inferred interaction structure is most consistent across population sizes, and the peak of the model's information representations, which agree closely across recordings. These findings indicate that temporal resolution is a critical factor in the inference of higher order neural structure and highlight that resolution-aware modeling is crucial for accurate analysis and characterization of collective dynamics in complex neuronal systems.},
+  number    = {10}
+}
+
 @article{lateAcceptanceHillClimbing,
   title    = {The late acceptance Hill-Climbing heuristic},
   journal  = {European Journal of Operational Research},
@@ -141,21 +188,6 @@
   eprint   = {https://academic.oup.com/gji/article-pdf/196/1/357/39595698/gji_196_1_357.pdf}
 }
 
-@article{complexity,
-  author         = {Beretta, Alberto and Battistin, Claudia and De Mulatier, Clélia and Mastromatteo, Iacopo and Marsili, Matteo},
-  title          = {The Stochastic Complexity of Spin Models: Are Pairwise Models Really Simple?},
-  journal        = {Entropy},
-  volume         = {20},
-  year           = {2018},
-  number         = {10},
-  article-number = {739},
-  url            = {https://www.mdpi.com/1099-4300/20/10/739},
-  pubmedid       = {33265828},
-  issn           = {1099-4300},
-  abstract       = {Models can be simple for different reasons: because they yield a simple and computationally efficient interpretation of a generic dataset (e.g., in terms of pairwise dependencies)—as in statistical learning—or because they capture the laws of a specific phenomenon—as e.g., in physics—leading to non-trivial falsifiable predictions. In information theory, the simplicity of a model is quantified by the stochastic complexity, which measures the number of bits needed to encode its parameters. In order to understand how simple models look like, we study the stochastic complexity of spin models with interactions of arbitrary order. We show that bijections within the space of possible interactions preserve the stochastic complexity, which allows to partition the space of all models into equivalence classes. We thus found that the simplicity of a model is not determined by the order of the interactions, but rather by their mutual arrangements. Models where statistical dependencies are localized on non-overlapping groups of few variables are simple, affording predictions on independencies that are easy to falsify. On the contrary, fully connected pairwise models, which are often used in statistical learning, appear to be highly complex, because of their extended set of interactions, and they are hard to falsify.},
-  doi            = {10.3390/e20100739}
-}
-
 @article{rust,
   author     = {Matsakis, Nicholas D. and Klock, Felix S.},
   title      = {The rust language},
@@ -189,18 +221,6 @@
   url      = {https://www.sciencedirect.com/science/article/pii/0305054886900481},
   author   = {Fred Glover},
   abstract = {Integer programming has benefited from many innovations in models and methods. Some of the promising directions for elaborating these innovations in the future may be viewed from a framework that links the perspectives of artificial intelligence and operations research. To demonstrate this, four key areas are examined: 1.(1) controlled randomization,2.(2) learning strategies,3.(3) induced decomposition and4.(4) tabu search. Each of these is shown to have characteristics that appear usefully relevant to developments on the horizon.}
-}
-
-@article{communityDetection,
-  title   = {High-order community detection and multi-scale analysis in high-dimensional data with Minimally Complex Models},
-  journal = {Soon online},
-  volume  = {x},
-  number  = {x},
-  pages   = {x},
-  year    = {2027},
-  doi     = {x},
-  url     = {x},
-  author  = {C. Orieltale Caputo and E. Agrimi, S. Kamphof and J.H. Lestang, E. Piasini and C. de Mulatier}
 }
 
 @article{aco,
@@ -312,6 +332,7 @@
   pages         = {645-678},
   month         = {MAY},
   doi           = {10.1109/TNN.2005.845141},
+  url           = {https://doi.org/10.1109/TNN.2005.845141},
   issn          = {1045-9227},
   eissn         = {1941-0093},
   orcid-numbers = {Wunsch, Donald/0000-0002-9726-9051}
@@ -484,13 +505,145 @@
 }
 
 @book{mdl2,
-    author = {Grünwald, Peter D.},
-    title = {The Minimum Description Length Principle},
-    publisher = {The MIT Press},
-    year = {2007},
-    month = {03},
-    abstract = {A comprehensive introduction and reference guide to the minimum description length (MDL) Principle that is accessible to researchers dealing with inductive reference in diverse areas including statistics, pattern classification, machine learning, data mining, biology, econometrics, and experimental psychology, as well as philosophers interested in the foundations of statistics.The minimum description length (MDL) principle is a powerful method of inductive inference, the basis of statistical modeling, pattern recognition, and machine learning. It holds that the best explanation, given a limited set of observed data, is the one that permits the greatest compression of the data. MDL methods are particularly well-suited for dealing with model selection, prediction, and estimation problems in situations where the models under consideration can be arbitrarily complex, and overfitting the data is a serious concern. This extensive, step-by-step introduction to the MDL Principle provides a comprehensive reference (with an emphasis on conceptual issues) that is accessible to graduate students and researchers in statistics, pattern classification, machine learning, and data mining, to philosophers interested in the foundations of statistics, and to researchers in other applied sciences that involve model selection, including biology, econometrics, and experimental psychology. Part I provides a basic introduction to MDL and an overview of the concepts in statistics and information theory needed to understand MDL. Part II treats universal coding, the information-theoretic notion on which MDL is built, and part III gives a formal treatment of MDL theory as a theory of inductive inference based on universal coding. Part IV provides a comprehensive overview of the statistical theory of exponential families with an emphasis on their information-theoretic properties. The text includes a number of summaries, paragraphs offering the reader a "fast track" through the material, and boxes highlighting the most important concepts.},
-    isbn = {9780262256292},
-    doi = {10.7551/mitpress/4643.001.0001},
-    url = {https://doi.org/10.7551/mitpress/4643.001.0001},
+  author    = {Grünwald, Peter D.},
+  title     = {The Minimum Description Length Principle},
+  publisher = {The MIT Press},
+  year      = {2007},
+  month     = {03},
+  abstract  = {A comprehensive introduction and reference guide to the minimum description length (MDL) Principle that is accessible to researchers dealing with inductive reference in diverse areas including statistics, pattern classification, machine learning, data mining, biology, econometrics, and experimental psychology, as well as philosophers interested in the foundations of statistics.The minimum description length (MDL) principle is a powerful method of inductive inference, the basis of statistical modeling, pattern recognition, and machine learning. It holds that the best explanation, given a limited set of observed data, is the one that permits the greatest compression of the data. MDL methods are particularly well-suited for dealing with model selection, prediction, and estimation problems in situations where the models under consideration can be arbitrarily complex, and overfitting the data is a serious concern. This extensive, step-by-step introduction to the MDL Principle provides a comprehensive reference (with an emphasis on conceptual issues) that is accessible to graduate students and researchers in statistics, pattern classification, machine learning, and data mining, to philosophers interested in the foundations of statistics, and to researchers in other applied sciences that involve model selection, including biology, econometrics, and experimental psychology. Part I provides a basic introduction to MDL and an overview of the concepts in statistics and information theory needed to understand MDL. Part II treats universal coding, the information-theoretic notion on which MDL is built, and part III gives a formal treatment of MDL theory as a theory of inductive inference based on universal coding. Part IV provides a comprehensive overview of the statistical theory of exponential families with an emphasis on their information-theoretic properties. The text includes a number of summaries, paragraphs offering the reader a "fast track" through the material, and boxes highlighting the most important concepts.},
+  isbn      = {9780262256292},
+  doi       = {10.7551/mitpress/4643.001.0001},
+  url       = {https://doi.org/10.7551/mitpress/4643.001.0001}
+}
+
+@article{big5,
+  author    = {Goldberg, Lewis R.},
+  title     = {The development of markers for the Big-Five factor structure.},
+  journal   = {Psychological Assessment},
+  year      = {1992},
+  publisher = {American Psychological Association},
+  address   = {US},
+  volume    = {4},
+  number    = {1},
+  pages     = {26-42},
+  keywords  = {*Factor Structure; *Personality Traits; Statistical Variables},
+  abstract  = {To satisfy the need in personality research for factorially univocal measures of each of the 5 domains that subsume most English-language terms for personality traits, new sets of Big-Five factor markers were investigated. In studies of adjective-anchored bipolar rating scales, a transparent format was found to produce factor markers that were more univocal than the same scales administered in the traditional format. Nonetheless, even the transparent bipolar scales proved less robust as factor markers than did parallel sets of adjectives administered in unipolar format. A set of 100 unipolar terms proved to be highly robust across quite diverse samples of self and peer descriptions. These new markers were compared with previously developed ones based on far larger sets of trait adjectives, as well as with the scales from the NEO and Hogan personality inventories. (PsycInfo Database Record (c) 2025 APA, all rights reserved)},
+  doi       = {10.1037/1040-3590.4.1.26},
+  url       = {https://doi.org/10.1037/1040-3590.4.1.26}
+}
+
+@misc{big5data,
+  author = {Tunguz, B.},
+  title  = {Big Five Personality Test},
+  year   = {2020},
+  url    = {https://openpsychometrics.org/_rawdata/IPIP-FFM-data-8Nov2018.zip},
+  note   = {Version 1. Created: 2020-02-17. Accessed: 2020-06-20}
+}
+
+@article{ratData,
+  author   = {Gardner, Richard J.
+              and Hermansen, Erik
+              and Pachitariu, Marius
+              and Burak, Yoram
+              and Baas, Nils A.
+              and Dunn, Benjamin A.
+              and Moser, May-Britt
+              and Moser, Edvard I.},
+  title    = {Toroidal topology of population activity in grid cells},
+  journal  = {Nature},
+  year     = {2022},
+  month    = {Feb},
+  day      = {01},
+  volume   = {602},
+  number   = {7895},
+  pages    = {123-128},
+  abstract = {The medial entorhinal cortex is part of a neural system for mapping the position of an individual within a physical environment1. Grid cells, a key component of this system, fire in a characteristic hexagonal pattern of locations2, and are organized in modules3 that collectively form a population code for the animal's allocentric position1. The invariance of the correlation structure of this population code across environments4,5 and behavioural states6,7, independent of specific sensory inputs, has pointed to intrinsic, recurrently connected continuous attractor networks (CANs) as a possible substrate of the grid pattern1,8--11. However, whether grid cell networks show continuous attractor dynamics, and how they interface with inputs from the environment, has remained unclear owing to the small samples of cells obtained so far. Here, using simultaneous recordings from many hundreds of grid cells and subsequent topological data analysis, we show that the joint activity of grid cells from an individual module resides on a toroidal manifold, as expected in a two-dimensional CAN. Positions on the torus correspond to positions of the moving animal in the environment. Individual cells are preferentially active at singular positions on the torus. Their positions are maintained between environments and from wakefulness to sleep, as predicted by CAN models for grid cells but not by alternative feedforward models12. This demonstration of network dynamics on a toroidal manifold provides a population-level visualization of CAN dynamics in grid cells.},
+  issn     = {1476-4687},
+  doi      = {10.1038/s41586-021-04268-7},
+  url      = {https://doi.org/10.1038/s41586-021-04268-7}
+}
+
+@article{blackBoxModels,
+  author   = {Rudin, Cynthia},
+  title    = {Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead},
+  journal  = {Nature Machine Intelligence},
+  year     = {2019},
+  month    = {May},
+  day      = {01},
+  volume   = {1},
+  number   = {5},
+  pages    = {206-215},
+  abstract = {Black box machine learning models are currently being used for high-stakes decision making throughout society, causing problems in healthcare, criminal justice and other domains. Some people hope that creating methods for explaining these black box models will alleviate some of the problems, but trying to explain black box models, rather than creating models that are interpretable in the first place, is likely to perpetuate bad practice and can potentially cause great harm to society. The way forward is to design models that are inherently interpretable. This Perspective clarifies the chasm between explaining black boxes and using inherently interpretable models, outlines several key reasons why explainable black boxes should be avoided in high-stakes decisions, identifies challenges to interpretable machine learning, and provides several example applications where interpretable models could potentially replace black box models in criminal justice, healthcare and computer vision.},
+  issn     = {2522-5839},
+  doi      = {10.1038/s42256-019-0048-x},
+  url      = {https://doi.org/10.1038/s42256-019-0048-x}
+}
+
+@article{deepLearning,
+  author   = {LeCun, Yann
+              and Bengio, Yoshua
+              and Hinton, Geoffrey},
+  title    = {Deep learning},
+  journal  = {Nature},
+  year     = {2015},
+  month    = {May},
+  day      = {01},
+  volume   = {521},
+  number   = {7553},
+  pages    = {436-444},
+  abstract = {Deep learning allows computational models that are composed of multiple processing layers to learn representations of data with multiple levels of abstraction. These methods have dramatically improved the state-of-the-art in speech recognition, visual object recognition, object detection and many other domains such as drug discovery and genomics. Deep learning discovers intricate structure in large data sets by using the backpropagation algorithm to indicate how a machine should change its internal parameters that are used to compute the representation in each layer from the representation in the previous layer. Deep convolutional nets have brought about breakthroughs in processing images, video, speech and audio, whereas recurrent nets have shone light on sequential data such as text and speech.},
+  issn     = {1476-4687},
+  doi      = {10.1038/nature14539},
+  url      = {https://doi.org/10.1038/nature14539}
+}
+
+@article{isingModel,
+  author  = {Ising, Ernst},
+  title   = {Beitrag zur Theorie des Ferromagnetismus},
+  journal = {Zeitschrift f{\"u}r Physik},
+  year    = {1925},
+  month   = {Feb},
+  day     = {01},
+  volume  = {31},
+  number  = {1},
+  pages   = {253-258},
+  issn    = {0044-3328},
+  doi     = {10.1007/BF02980577},
+  url     = {https://doi.org/10.1007/BF02980577}
+}
+
+@article{cellularPotts,
+  title     = {Simulation of biological cell sorting using a two-dimensional extended Potts model},
+  author    = {Graner, Fran{\ifmmode \mbox{\c{c}}\else \c{c}\fi{}}ois and Glazier, James A.},
+  journal   = {Phys. Rev. Lett.},
+  volume    = {69},
+  issue     = {13},
+  pages     = {2013--2016},
+  numpages  = {0},
+  year      = {1992},
+  month     = {Sep},
+  publisher = {American Physical Society},
+  doi       = {10.1103/PhysRevLett.69.2013},
+  url       = {https://link.aps.org/doi/10.1103/PhysRevLett.69.2013}
+}
+
+@inproceedings{greedy,
+  author               = {Missaoui, Ahmed and Ozturk, Cemalettin and O'Sullivan, Barry},
+  book-group-author    = {IEEE},
+  title                = {Iterated Greedy Algorithms for Combinatorial Optimization: A Systematic
+                          Literature Review},
+  booktitle            = {2023 20TH ACS/IEEE INTERNATIONAL CONFERENCE ON COMPUTER SYSTEMS AND
+                          APPLICATIONS, AICCSA},
+  series               = {International Conference on Computer Systems and Applications},
+  year                 = {2023},
+  note                 = {20th ACS/IEEE International Conference on Computer Systems and
+                          Applications (AICCSA), Giza, EGYPT, DEC 04-07, 2023},
+  organization         = {IEEE; ACS},
+  doi                  = {10.1109/AICCSA59173.2023.10479246},
+  issn                 = {2161-5322},
+  isbn                 = {979-8-3503-1943-9},
+  researcherid-numbers = {Ozturk, Cemalettin/JAX-4449-2023},
+  orcid-numbers        = {Ozturk, Cemalettin/0000-0001-5190-9319
+                          },
+  unique-id            = {WOS:001222477900015}
 }
