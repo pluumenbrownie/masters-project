@@ -94,9 +94,11 @@ def par_temp_log_e(
     for mcm, mcm_log_e in enumerate(log_e):
         plt.plot(range(len(mcm_log_e)), mcm_log_e, "-", label=f"{mcm}")
 
+    plt.xlabel("step")
+    plt.ylabel("log(E)")
+    plt.legend()
     if save:
         plt.savefig(f"./results/par_temp_log_e_{asctime()}.svg")
-    plt.legend()
     if show:
         plt.show()
 
@@ -340,6 +342,9 @@ def log_e_annealing(
     ax2 = ax.twinx()
     ax.plot(range(len(log_e_data)), log_e_data, label="log(E)")
     ax2.semilogy(range(len(log_e_data)), temperature_data, "r-", label="T")
+    ax.set_xlabel("step")
+    ax.set_ylabel("log(E)")
+    ax2.set_ylabel("T")
     fig.legend()
 
     if save:
@@ -365,9 +370,10 @@ def log_e_hill_climbing(
         history_data.append(float(line[1]))
 
     fig, ax = plt.subplots(1, 1)
-    ax2 = ax.twinx()
     ax.plot(range(len(log_e_data)), log_e_data, label="log(E)")
-    ax2.plot(range(len(log_e_data)), history_data, "r-", label="History log(E)")
+    ax.plot(range(len(log_e_data)), history_data, "r-", label="History log(E)")
+    ax.set_xlabel("step")
+    ax.set_ylabel("log(E)")
     fig.legend()
 
     if save:

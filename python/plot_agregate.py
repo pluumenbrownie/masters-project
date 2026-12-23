@@ -510,6 +510,8 @@ def lahc_hist_size(save: bool = False) -> None:
     log_e_hill_climbing(
         filename=f"./results/lahc_hist_size/log_e_{best[0][7:-5]}.csv", show=False
     )
+    plt.xlim((60000, 62000))
+    plt.ylim((-2.64e6, -2.6e6))
     if save:
         plt.savefig(f"./results/plots/lahc_hist_best_log_e_{asctime()}.{EXPORT_FORMAT}")
     plt.show()
@@ -1592,13 +1594,25 @@ def strip_swaps(f: str):
 # dataset folder -> (filename-to-group-name function, folder used for the runtime fit)
 PERCENTILE_DATASETS: dict[str, tuple[Any, str, str]] = {
     "greedy": (lambda f: f[15:-5], "construct_beam", "Greedy Algorithms"),
-    "adaptive_annealing": (lambda f: f[7:-14], "simulated_annealing", "Adaptive Annealing"),
-    "parallel_tempering": (strip_swaps, "parallel_tempering_timing", "Parallel Tempering"),
-    "simulated_annealing_shapes": (lambda f: f[7:-14], "simulated_annealing", "Simulated Annealing"),
+    "adaptive_annealing": (
+        lambda f: f[7:-14],
+        "simulated_annealing",
+        "Adaptive Annealing",
+    ),
+    "parallel_tempering": (
+        strip_swaps,
+        "parallel_tempering_timing",
+        "Parallel Tempering",
+    ),
+    "simulated_annealing_shapes": (
+        lambda f: f[7:-14],
+        "simulated_annealing",
+        "Simulated Annealing",
+    ),
     "lahc_hist_size": (
         lambda f: str(int(find_floats(f)[1])) + ("_a" if "_a_" in f else ""),
         "simulated_annealing",
-        "Late Acceptance Hill Climbing"
+        "Late Acceptance Hill Climbing",
     ),
 }
 
@@ -1693,7 +1707,7 @@ def plot_percentiles_all_datasets(
     suffix: str = "",
     runtime: bool = False,
     resample: bool = False,
-    larger: bool = False
+    larger: bool = False,
 ) -> None:
     base = "./results"
     if larger:
@@ -1825,7 +1839,10 @@ def percentiles_all_zoomed(save: bool = False) -> None:
 
 @app.command()
 def percentiles_runtime(
-    save: bool = False, zoomed: bool = False, resample: bool = False, larger: bool = False
+    save: bool = False,
+    zoomed: bool = False,
+    resample: bool = False,
+    larger: bool = False,
 ) -> None:
     plot_percentiles_all_datasets(
         save,
@@ -1833,7 +1850,7 @@ def percentiles_runtime(
         suffix="_zoomed" if zoomed else "",
         runtime=True,
         resample=resample,
-        larger=larger
+        larger=larger,
     )
 
 

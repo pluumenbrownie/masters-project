@@ -5,5 +5,22 @@
 \begin{figure}[h]
   \centering
   \includegraphics[width=\textwidth]{./Figures/Adaptive_trace.pdf}
-  \caption{The history of the \loge{} during the best run of the adaptive annealing algorithm. This algorithm had a decay rate of 0.001 and a reset factor of 0.95. The blue line shows the \loge{}, and the red line the logarithm of the temperature.}\label{adaptTrace}
+  \caption{The history of the \loge{} in the best run of the adaptive annealing algorithm. This algorithm had a decay rate of 0.001 and a reset factor of 0.95. The blue line shows the \loge{}, and the red line the logarithm of the temperature. The obtained MCM has a \loge{} of -2383901.}\label{adaptTrace}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{./Figures/Lahc_trace.pdf}
+  \caption{The history of the \loge{} in the best run of the late acceptance hill climbing algorithm. This algorithm had a history size of 100. The blue line shows the \loge{}, and the red line the \loge{} of the solution at the front of the history list. The obtained MCM has a \loge{} of -2382877.}\label{lahcTrace}
+\end{figure}
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{./Figures/Lahc_trace_zoomed.pdf}
+  \caption{A small slice of Figure~\ref{lahcTrace}. The blue line shows the \loge{}, and the red line the \loge{} of the solution at the front of the history list.}\label{lahcZoom}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{./Figures/Parallel_tempering_trace.pdf}
+  \caption{The history of the \loge{} of each pool in the best run of the parallel tempering algorithm. The obtained MCM has a \loge{} of -2383434.}\label{ptTrace}
 \end{figure}
